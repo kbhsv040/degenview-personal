@@ -3,8 +3,8 @@
 
 /// The app's version, as `Cargo.toml` states it.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
-/// This build is the account/journal fork, not upstream DegenView: the self-updater is off
-/// (an upstream release would overwrite the fork) and the About page says so.
+/// This build is the account/journal fork, not upstream DegenView: the About page says so and
+/// the updater uses the personal fork's release channel.
 pub const IS_FORK: bool = true;
 /// The commit this build came from (`-dirty` when it had uncommitted changes), set by `build.rs`.
 /// Shown in Settings ▸ About and crash reports for bug reports; nothing else reads it.

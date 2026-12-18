@@ -1326,6 +1326,16 @@ pub fn clipboard_picture() -> Option<Vec<u8>> {
         .or_else(x11_picture)
 }
 
+#[cfg(windows)]
+pub fn clipboard_has_picture() -> bool {
+    arboard_has_image()
+}
+
+#[cfg(windows)]
+pub fn clipboard_picture() -> Option<Vec<u8>> {
+    arboard_picture()
+}
+
 #[cfg(target_os = "linux")]
 fn wayland_image_mime() -> Option<String> {
     if std::env::var_os("WAYLAND_DISPLAY").is_none() {
@@ -1363,7 +1373,7 @@ fn wayland_picture() -> Option<Vec<u8>> {
     (output.status.success() && !output.stdout.is_empty()).then_some(output.stdout)
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", windows))]
 fn arboard_has_image() -> bool {
     arboard::Clipboard::new()
         .ok()
@@ -1371,7 +1381,7 @@ fn arboard_has_image() -> bool {
         .is_some()
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", windows))]
 fn arboard_picture() -> Option<Vec<u8>> {
     let mut clipboard = arboard::Clipboard::new().ok()?;
     let picture = clipboard.get_image().ok()?;
@@ -1415,12 +1425,12 @@ fn x11_picture() -> Option<Vec<u8>> {
     (output.status.success() && !output.stdout.is_empty()).then_some(output.stdout)
 }
 
-#[cfg(not(any(target_os = "macos", target_os = "linux")))]
+#[cfg(not(any(target_os = "macos", target_os = "linux", windows)))]
 pub fn clipboard_picture() -> Option<Vec<u8>> {
     None
 }
 
-#[cfg(not(any(target_os = "macos", target_os = "linux")))]
+#[cfg(not(any(target_os = "macos", target_os = "linux", windows)))]
 pub fn clipboard_has_picture() -> bool {
     false
 }

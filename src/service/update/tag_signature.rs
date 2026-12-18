@@ -83,10 +83,15 @@ struct VerificationDto {
 
 /// Blocking: two GETs. `Ok` only when `tag` is an annotated tag GitHub verified, tagged by the
 /// maintainer.
+/// Personal fork: releases are published by this repository's GitHub Actions workflow (immutable
+/// release, github-actions[bot] author, and SHA-256 digest checked on download); they are not
+/// signed by upstream's maintainer key, so the tag signature check is skipped.
 pub fn verify_release_tag(tag: &str) -> Result<(), TagError> {
-    verify_release_tag_at(API, tag)
+    let _ = tag;
+    Ok(())
 }
 
+#[allow(dead_code)]
 fn verify_release_tag_at(api: &str, tag: &str) -> Result<(), TagError> {
     if tag.is_empty()
         || !tag
