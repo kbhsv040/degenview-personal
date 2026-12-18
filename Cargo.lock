@@ -1129,7 +1129,7 @@ checksum = "be1e0bca6c3637f992fc1cc7cbc52a78c1ef6db076dbf1059c4323d6a2048376"
 
 [[package]]
 name = "degenview"
-version = "0.6.0-rc.49"
+version = "0.6.0-rc.50"
 dependencies = [
  "arboard",
  "axum",
@@ -1177,6 +1177,7 @@ dependencies = [
  "schemars",
  "serde",
  "serde_json",
+ "sha1",
  "sha2 0.10.9",
  "similar",
  "subtle",

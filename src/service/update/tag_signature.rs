@@ -27,6 +27,7 @@ use serde::Deserialize;
 /// Tagger emails accepted on a verified tag. `tools/release.sh` and the release workflow check the
 /// same identity.
 const MAINTAINER_EMAILS: &[&str] = &["nicoswd@gmail.com"];
+#[allow(dead_code)]
 const API: &str = "https://api.github.com/repos/degenview/degenview/git";
 
 #[derive(Debug, Eq, PartialEq, thiserror::Error)]

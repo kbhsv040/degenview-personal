@@ -1,7 +1,7 @@
-//! Settings ▸ iCloud Sync: the switch, what is happening, what needs a decision, what syncs.
+//! Settings ▸ GitHub Sync: the switch, what is happening, what needs a decision, what syncs.
 //!
 //! A view over `SyncHost`: it reads a `SyncView` and sends `SyncAction`s, and never talks to
-//! iCloud or the store itself. Anything that moves data between Apple Accounts or discards a
+//! GitHub or the store itself. Anything that moves data between sync accounts or discards a
 //! copy of this Mac's data is a button the user presses, with the consequence written next to it.
 
 use crate::host::sync::{SyncAction, SyncHost, SyncNotice, SyncPrompt, SyncView};
@@ -27,19 +27,19 @@ use eframe::egui;
 pub fn phase_label(phase: Phase) -> (String, Tone) {
     let (text, tone) = match phase {
         Phase::Off => (tr!("Off"), Tone::Neutral),
-        Phase::CheckingAccount => (tr!("Checking iCloud…"), Tone::Neutral),
+        Phase::CheckingAccount => (tr!("Checking…"), Tone::Neutral),
         Phase::NeedsSetup => (tr!("Waiting for your OK"), Tone::Warning),
         Phase::AwaitingJoin => (tr!("Choose how to combine data"), Tone::Warning),
         Phase::Ready => (tr!("Ready"), Tone::Neutral),
         Phase::Syncing => (tr!("Syncing…"), Tone::Neutral),
         Phase::UpToDate => (tr!("Up to date"), Tone::Good),
         Phase::WaitingForNetwork => (tr!("Waiting for the network"), Tone::Neutral),
-        Phase::WaitingForAccount => (tr!("Sign in to iCloud to sync"), Tone::Warning),
+        Phase::WaitingForAccount => (tr!("Sync account unavailable"), Tone::Warning),
         Phase::Paused(PauseReason::AccountChanged) => {
-            (tr!("Paused: a different Apple Account"), Tone::Warning)
+            (tr!("Paused: a different sync account"), Tone::Warning)
         }
         Phase::Paused(PauseReason::RemoteDataDeleted) => {
-            (tr!("Paused: iCloud data was removed"), Tone::Warning)
+            (tr!("Paused: synced data was removed"), Tone::Warning)
         }
         Phase::NeedsAttention => (tr!("Needs your attention"), Tone::Warning),
         Phase::Error(kind) => return (error_label(kind).to_owned(), Tone::Bad),
@@ -49,9 +49,9 @@ pub fn phase_label(phase: Phase) -> (String, Tone) {
 
 fn error_label(kind: ErrorKind) -> &'static str {
     match kind {
-        ErrorKind::Quota => tr!("iCloud storage is full"),
-        ErrorKind::Permission => tr!("DegenView is not allowed to use iCloud"),
-        ErrorKind::AccountUnavailable => tr!("iCloud is unavailable"),
+        ErrorKind::Quota => tr!("Sync storage is full"),
+        ErrorKind::Permission => tr!("DegenView is not allowed to use sync"),
+        ErrorKind::AccountUnavailable => tr!("Sync is unavailable"),
         ErrorKind::Storage => tr!("This Mac could not save sync data"),
         _ => tr!("Something went wrong syncing"),
     }
@@ -178,6 +178,99 @@ pub fn conflict_detail(kind: &str) -> &'static str {
     }
 }
 
+/// Settings fields for the private GitHub sync repository (personal fork).
+#[derive(Default)]
+pub struct GithubForm {
+    repo: String,
+    token: String,
+    loaded: bool,
+    status: Option<(String, Tone)>,
+}
+
+impl GithubForm {
+    fn load(&mut self, sync: &SyncHost) {
+        if !self.loaded {
+            self.repo = sync.github_repo();
+            if self.repo.is_empty() {
+                self.repo = "kbhsv040/degenview-sync".to_string();
+            }
+            self.loaded = true;
+        }
+    }
+
+    fn save(&mut self, sync: &SyncHost) {
+        let repo = match sync.set_github_repo(&self.repo) {
+            Ok(repo) => repo,
+            Err(error) => {
+                self.status = Some((error, Tone::Bad));
+                return;
+            }
+        };
+        self.repo = repo;
+        if !self.token.trim().is_empty() {
+            if let Err(error) = sync.save_github_token(&self.token) {
+                self.status = Some((error, Tone::Bad));
+                return;
+            }
+            self.token.clear();
+        }
+        self.status = Some((
+            tr!("Saved. Restart DegenView, then turn sync on below.")
+                .to_owned(),
+            Tone::Good,
+        ));
+    }
+}
+
+/// The GitHub repository and token used by the fork's cross-platform sync.
+pub fn github_card(ui: &mut egui::Ui, sync: &SyncHost, form: &mut GithubForm) {
+    form.load(sync);
+    section(ui, tr!("GitHub connection"), None, |ui| {
+        ui.label(tr!(
+            "Use a private GitHub repository for sync. Create a fine-grained token for it with Contents: Read and write, then save both here and restart DegenView."
+        ));
+        ui.add_space(8.0);
+        ui.horizontal(|ui| {
+            ui.label(tr!("Repository"));
+            ui.add(
+                egui::TextEdit::singleline(&mut form.repo)
+                    .hint_text("kbhsv040/degenview-sync")
+                    .desired_width(280.0),
+            );
+        });
+        ui.horizontal(|ui| {
+            ui.label(tr!("Token"));
+            ui.add(
+                egui::TextEdit::singleline(&mut form.token)
+                    .password(true)
+                    .hint_text(if sync.github_token_saved() {
+                        tr!("Saved - leave empty to keep")
+                    } else {
+                        "github_pat_..."
+                    })
+                    .desired_width(280.0),
+            );
+        });
+        ui.horizontal(|ui| {
+            if ui.button(tr!("Save GitHub Sync")).clicked() {
+                form.save(sync);
+            }
+            if sync.github_token_saved() {
+                ui.label(tr!("Token saved"));
+            }
+        });
+        if let Some((text, tone)) = &form.status {
+            let color = match tone {
+                Tone::Good => kit::GREEN,
+                Tone::Warning => kit::ORANGE,
+                Tone::Bad => kit::RED,
+                Tone::Neutral => ui.visuals().text_color(),
+            };
+            ui.colored_label(color, text);
+        }
+    });
+}
+
 pub fn body(ui: &mut egui::Ui, sync: &SyncHost, now_ms: i64) {
     let view = sync.view();
     show(ui, sync, &view, now_ms);
@@ -199,7 +292,7 @@ fn show(ui: &mut egui::Ui, sync: &SyncHost, view: &SyncView, now_ms: i64) {
 
 /// Everything it takes to turn sync on, as one piece the Setup Assistant draws too: why it is not
 /// available, or the notice of a finished deletion, the decisions waiting for an answer (the
-/// account to use, how to join the data already in iCloud), the switch, and once on, its status.
+/// account to use, how to join the data already in GitHub), the switch, and once on, its status.
 /// Returns whether sync is on, which is when the rest of the page has anything to show.
 pub(in crate::ui) fn setup(
     ui: &mut egui::Ui,
@@ -212,7 +305,7 @@ pub(in crate::ui) fn setup(
             ui,
             Icon::TriangleFill,
             kit::ORANGE,
-            tr!("iCloud Sync isn't available"),
+            tr!("Sync isn't available"),
             Some(reason),
             None,
         );
@@ -220,13 +313,13 @@ pub(in crate::ui) fn setup(
     }
     notice(ui, sync, view);
     prompts(ui, sync, view);
-    section(ui, tr!("iCloud Sync"), None, |ui| {
+    section(ui, tr!("GitHub Sync"), None, |ui| {
         card::card(
             ui,
             Icon::Cycle,
-            tr!("Sync DegenView data with iCloud"),
+            tr!("Sync DegenView data with GitHub"),
             Some(tr!(
-                "Keeps your watchlists, layouts, drawings, templates, scripts, portfolios and paper-trading accounts the same on every Mac signed in to your Apple Account. Everything also stays on this Mac."
+                "Keeps your watchlists, layouts, drawings, templates, scripts, portfolios and paper-trading accounts the same on every computer using your private GitHub sync repository. Everything also stays on this computer."
             )),
             |ui| {
                 let mut on = view.enabled;
@@ -244,7 +337,7 @@ pub(in crate::ui) fn setup(
         ui.add_space(10.0);
         small(
             ui,
-            tr!("Turning sync off keeps all your data here and removes nothing from iCloud."),
+            tr!("Turning sync off keeps all your data here and removes nothing from GitHub."),
         );
         return false;
     }
@@ -253,7 +346,7 @@ pub(in crate::ui) fn setup(
 }
 
 /// A finished thing worth a line, until the user dismisses it. Shown even when sync is off, which
-/// is where the page lands after iCloud's data was deleted.
+/// is where the page lands after GitHub's data was deleted.
 fn notice(ui: &mut egui::Ui, sync: &SyncHost, view: &SyncView) {
     let Some(SyncNotice::CloudDeleted) = view.notice else {
         return;
@@ -262,7 +355,7 @@ fn notice(ui: &mut egui::Ui, sync: &SyncHost, view: &SyncView) {
         ui,
         Icon::CheckCircleFill,
         kit::GREEN,
-        tr!("DegenView's data was deleted from iCloud"),
+        tr!("DegenView's sync data was deleted from GitHub"),
         Some(tr!(
             "Sync is off. Everything on this Mac is still here, and your other Macs will ask what to do with their copies."
         )),
@@ -275,7 +368,7 @@ fn notice(ui: &mut egui::Ui, sync: &SyncHost, view: &SyncView) {
     ui.add_space(14.0);
 }
 
-/// The word the user types to confirm deleting everything in iCloud.
+/// The word the user types to confirm deleting everything in GitHub.
 pub const DELETE_WORD: &str = "delete";
 
 /// Whether what was typed confirms the deletion.
@@ -288,7 +381,7 @@ pub fn delete_confirmed(typed: &str) -> bool {
 pub enum DeleteOffer {
     /// Nothing to delete from here: sync is off, not set up yet, or paused for another reason.
     Hidden,
-    /// Offered, but iCloud cannot be reached, so the button waits.
+    /// Offered, but GitHub cannot be reached, so the button waits.
     Waiting(&'static str),
     Ready,
 }
@@ -304,7 +397,7 @@ pub fn delete_offer(view: &SyncView) -> DeleteOffer {
         | Phase::NeedsAttention
         | Phase::Error(_) => DeleteOffer::Ready,
         Phase::WaitingForNetwork => DeleteOffer::Waiting(tr!("Connect to the internet to delete.")),
-        Phase::WaitingForAccount => DeleteOffer::Waiting(tr!("Sign in to iCloud to delete.")),
+        Phase::WaitingForAccount => DeleteOffer::Waiting(tr!("Sync account unavailable, so nothing can be deleted.")),
         Phase::Off
         | Phase::CheckingAccount
         | Phase::NeedsSetup
@@ -313,7 +406,7 @@ pub fn delete_offer(view: &SyncView) -> DeleteOffer {
     }
 }
 
-/// A separate, red-edged card at the foot of the page. Deleting iCloud data is a different thing
+/// A separate, red-edged card at the foot of the page. Deleting GitHub data is a different thing
 /// from turning sync off, and the card says so before anything is asked.
 fn not_synced() -> &'static str {
     tr!(
@@ -325,8 +418,8 @@ fn not_synced() -> &'static str {
 
 fn privacy() -> &'static str {
     tr!(
-        "Your data is stored in your private iCloud storage for DegenView, tied to \
-         your Apple Account. Pine scripts are synced as written, so remove any secrets you pasted into them."
+        "Your data is stored in your private GitHub sync repository for DegenView. \
+         Pine scripts are synced as written, so remove any secrets you pasted into them."
     )
 }
 
@@ -338,7 +431,7 @@ fn delete_section(ui: &mut egui::Ui, sync: &SyncHost, view: &SyncView) {
     let dialog_id = egui::Id::unique("icloud-delete-dialog");
     let mut open: bool = ui.data(|data| data.get_temp(dialog_id)).unwrap_or(false);
     ui.add_space(22.0);
-    section(ui, tr!("Delete iCloud data"), None, |ui| {
+    section(ui, tr!("Delete GitHub sync data"), None, |ui| {
         let tint = kit::RED;
         egui::Frame::new()
             .fill(theme::with_alpha(tint, 0.06))
@@ -363,14 +456,14 @@ fn delete_section(ui: &mut egui::Ui, sync: &SyncHost, view: &SyncView) {
                         ui.set_max_width((ui.available_width() - 150.0).max(140.0));
                         ui.spacing_mut().item_spacing.y = 3.0;
                         ui.label(kit::text(
-                            tr!("Delete iCloud Data"),
+                            tr!("Delete GitHub Sync Data"),
                             12.0,
                             kit::SEMIBOLD,
                             theme::text_primary(),
                         ));
                         ui.add(
                             egui::Label::new(kit::text(
-                                tr!("Removes everything DegenView stored in your iCloud and turns sync off. Your data on this Mac is kept."),
+                                tr!("Removes everything DegenView stored in your GitHub and turns sync off. Your data on this Mac is kept."),
                                 10.5,
                                 kit::REGULAR,
                                 theme::text_secondary(),
@@ -449,9 +542,9 @@ fn delete_dialog(ctx: &egui::Context) -> Option<DialogOutcome> {
     let mut spec = Dialog::new(
         Icon::Trash,
         kit::RED,
-        tr!("Delete all DegenView data from iCloud?"),
-        tr!("This permanently removes what DegenView synced to your private iCloud storage."),
-        tr!("Delete iCloud Data"),
+        tr!("Delete all DegenView sync data from GitHub?"),
+        tr!("This permanently removes what DegenView synced to your private GitHub repository."),
+        tr!("Delete GitHub Sync Data"),
     );
     spec.destructive = true;
     // The field takes the focus first; the button is pressable once the word is typed (as of the
@@ -471,7 +564,7 @@ fn delete_dialog(ctx: &egui::Context) -> Option<DialogOutcome> {
                     ui,
                     Icon::XmarkCircleFill,
                     kit::RED,
-                    tr!("Removed from iCloud"),
+                    tr!("Removed from GitHub"),
                     tr!("Watchlists, layouts and drawings, templates, Pine scripts, alerts, portfolios, paper-trading accounts and preferences."),
                 );
                 consequence(
@@ -579,7 +672,7 @@ fn status(ui: &mut egui::Ui, sync: &SyncHost, view: &SyncView, now_ms: i64) {
         card(ui, |ui| {
             let (mut label, tone) = phase_label(view.phase);
             if matches!(view.phase, Phase::Error(_)) && view.schema_not_deployed() {
-                label = tr!("iCloud isn't set up for this release yet").to_owned();
+                label = tr!("GitHub isn't set up for this release yet").to_owned();
             }
             row(ui, tr!("Status"), |ui| {
                 kit::status_badge(ui, &label, tone);
@@ -620,7 +713,7 @@ fn status(ui: &mut egui::Ui, sync: &SyncHost, view: &SyncView, now_ms: i64) {
             }
             if view.environment.as_deref() == Some("Development") {
                 kit::divider(ui);
-                row(ui, tr!("iCloud environment"), |ui| {
+                row(ui, tr!("GitHub environment"), |ui| {
                     kit::status_badge(ui, tr!("Development (test data)"), Tone::Warning);
                 });
             }
@@ -639,7 +732,7 @@ fn status(ui: &mut egui::Ui, sync: &SyncHost, view: &SyncView, now_ms: i64) {
                 small(
                     ui,
                     tr!(
-                        "iCloud refused the upload because this release's iCloud database has not been deployed to production yet. Nothing is lost: your changes keep waiting here and upload on their own once it is."
+                        "GitHub refused the upload because this release's GitHub database has not been deployed to production yet. Nothing is lost: your changes keep waiting here and upload on their own once it is."
                     ),
                 );
             } else {
@@ -658,9 +751,9 @@ fn prompts(ui: &mut egui::Ui, sync: &SyncHost, view: &SyncView) {
                 ui,
                 Icon::PersonCircle,
                 kit::ACCENT,
-                tr!("Use the Apple Account signed in on this Mac?"),
+                tr!("Use the sync account for this computer?"),
                 Some(tr!(
-                    "Nothing is read from or sent to iCloud until you agree. You will choose how to combine data next."
+                    "Nothing is read from or sent to GitHub until you agree. You will choose how to combine data next."
                 )),
                 None,
             );
@@ -680,7 +773,7 @@ fn prompts(ui: &mut egui::Ui, sync: &SyncHost, view: &SyncView) {
                 ui,
                 Icon::TriangleFill,
                 kit::ORANGE,
-                tr!("DegenView's data in iCloud was deleted"),
+                tr!("DegenView's sync data in GitHub was deleted"),
                 Some(tr!(
                     "Another Mac deleted it. Everything on this Mac is still here."
                 )),
@@ -701,7 +794,7 @@ fn prompts(ui: &mut egui::Ui, sync: &SyncHost, view: &SyncView) {
                 ui,
                 Icon::TriangleFill,
                 kit::ORANGE,
-                tr!("A different Apple Account is signed in"),
+                tr!("A different sync account is signed in"),
                 Some(tr!(
                     "Nothing from this Mac has been sent to it. Choose what to do with your data here."
                 )),
@@ -741,7 +834,7 @@ fn join_prompt(ui: &mut egui::Ui, sync: &SyncHost, summary: &JoinSummary) {
             ui,
             Icon::Cycle,
             kit::ACCENT,
-            tr!("iCloud has no DegenView data yet"),
+            tr!("GitHub has no DegenView data yet"),
             Some(&tr!(
                 "This Mac's data ({data}) will be uploaded so your other Macs can have it.",
                 data = counts_text(&summary.local)
@@ -764,18 +857,18 @@ fn join_prompt(ui: &mut egui::Ui, sync: &SyncHost, summary: &JoinSummary) {
         ui,
         Icon::Cycle,
         kit::ACCENT,
-        tr!("iCloud already has DegenView data"),
+        tr!("GitHub already has DegenView data"),
         Some(&if macs > 0 {
             tr_n!(
                 macs,
-                "iCloud has {cloud} from {count} Mac. This Mac has {local}.",
-                "iCloud has {cloud} from {count} Macs. This Mac has {local}.",
+                "GitHub has {cloud} from {count} Mac. This Mac has {local}.",
+                "GitHub has {cloud} from {count} Macs. This Mac has {local}.",
                 cloud = counts_text(&summary.cloud),
                 local = counts_text(&summary.local)
             )
         } else {
             tr!(
-                "iCloud has {cloud}. This Mac has {local}.",
+                "GitHub has {cloud}. This Mac has {local}.",
                 cloud = counts_text(&summary.cloud),
                 local = counts_text(&summary.local)
             )
@@ -787,7 +880,7 @@ fn join_prompt(ui: &mut egui::Ui, sync: &SyncHost, summary: &JoinSummary) {
         if kit::push_button(ui, None, tr!("Merge (Recommended)"), true).clicked() {
             sync.act(SyncAction::ChooseJoin(JoinMode::Merge));
         }
-        if kit::push_button(ui, None, tr!("Use iCloud's Data"), true).clicked() {
+        if kit::push_button(ui, None, tr!("Use GitHub's Data"), true).clicked() {
             sync.act(SyncAction::ChooseJoin(JoinMode::UseCloud));
         }
         if kit::push_button(ui, None, tr!("Don't Sync"), true).clicked() {
@@ -798,7 +891,7 @@ fn join_prompt(ui: &mut egui::Ui, sync: &SyncHost, summary: &JoinSummary) {
     small(
         ui,
         tr!(
-            "Merge keeps everything from both. Using iCloud's data replaces this Mac's watchlists, layouts and templates after saving a copy you can restore; scripts, alerts, portfolios and paper accounts are always merged."
+            "Merge keeps everything from both. Using GitHub's data replaces this Mac's watchlists, layouts and templates after saving a copy you can restore; scripts, alerts, portfolios and paper accounts are always merged."
         ),
     );
 }
@@ -843,7 +936,7 @@ fn attention(ui: &mut egui::Ui, sync: &SyncHost, view: &SyncView) {
             Icon::TriangleFill,
             kit::ORANGE,
             &held_title(view.held),
-            Some(tr!("Delete them from iCloud and your other Macs too?")),
+            Some(tr!("Delete them from GitHub and your other Macs too?")),
             None,
         );
         ui.add_space(6.0);
@@ -1093,7 +1186,7 @@ mod tests {
         for word in ["value history", "secrets", "API keys", "MCP"] {
             assert!(not_synced().contains(word), "{word}");
         }
-        assert!(privacy().contains("private iCloud storage"));
+        assert!(privacy().contains("private GitHub sync repository"));
         assert!(
             !privacy().to_lowercase().contains("end-to-end"),
             "no unverified claim"
@@ -1153,7 +1246,7 @@ mod tests {
         );
         view.phase = Phase::WaitingForAccount;
         assert!(
-            matches!(delete_offer(&view), DeleteOffer::Waiting(why) if why.contains("Sign in"))
+            matches!(delete_offer(&view), DeleteOffer::Waiting(why) if why.contains("unavailable"))
         );
     }
 
@@ -1187,7 +1280,7 @@ mod tests {
         deleting.deleting = true;
         draw_view(&deleting);
         let mut failed = ready_view();
-        failed.delete_error = Some("DegenView couldn't reach iCloud.".into());
+        failed.delete_error = Some("DegenView couldn't reach GitHub.".into());
         draw_view(&failed);
         let mut offline = ready_view();
         offline.phase = Phase::WaitingForNetwork;

@@ -77,11 +77,10 @@ impl SettingsSection {
         Self::About,
     ];
 
-    /// The sections this build shows. iCloud Sync only exists where it can work.
+    /// The sections this build shows. Sync is available on every platform in the personal fork
+    /// (GitHub Sync on Linux and Windows, iCloud Sync on macOS).
     pub fn visible() -> impl Iterator<Item = Self> {
-        Self::ALL
-            .into_iter()
-            .filter(|section| *section != Self::Sync || crate::platform::has_icloud_sync())
+        Self::ALL.into_iter()
     }
 
     pub fn title(self) -> &'static str {
@@ -102,7 +101,7 @@ impl SettingsSection {
             Self::Network => tr!("Network"),
             Self::Storage => tr!("Storage"),
             Self::Mcp => tr!("MCP Server"),
-            Self::Sync => tr!("iCloud Sync"),
+            Self::Sync => tr!("GitHub Sync"),
             Self::About => tr!("About"),
         }
     }
@@ -230,6 +229,7 @@ pub struct SettingsState {
     pub mcp: McpSettingsState,
     pub snapshots: crate::ui::settings::snapshots::SnapshotsState,
     pub pine_studio: crate::ui::settings::pine_studio::PineStudioState,
+    pub github_sync: crate::ui::settings::sync::GithubForm,
     /// The question "restart to change the language?" is waiting for an answer.
     pub restart_prompt: bool,
 }
@@ -704,9 +704,13 @@ pub fn show(
                 &mut page,
                 section,
                 tr!(
-                    "Keep your watchlists, layouts, drawings, templates, scripts, portfolios and paper trading the same on every Mac."
+                    "Keep your watchlists, layouts, drawings, templates, scripts, portfolios and paper trading the same on every computer."
                 ),
-                |ui| crate::ui::settings::sync::body(ui, input.sync, input.now_ms),
+                |ui| {
+                    crate::ui::settings::sync::github_card(ui, input.sync, &mut state.github_sync);
+                    ui.add_space(14.0);
+                    crate::ui::settings::sync::body(ui, input.sync, input.now_ms);
+                },
             );
         }
         SettingsSection::Webhooks => {

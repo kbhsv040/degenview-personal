@@ -4,6 +4,7 @@
 
 #[cfg(test)]
 pub mod mock;
+pub mod github;
 pub mod native;
 
 use super::record::{RecordName, SyncRecord};

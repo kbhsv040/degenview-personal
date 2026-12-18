@@ -434,6 +434,26 @@ impl SyncHost {
         (self.repaint)();
     }
 
+    /// The GitHub sync repository saved on this computer, for the Settings page.
+    pub fn github_repo(&self) -> String {
+        crate::sync::transport::github::repo_from_store(&self.store).unwrap_or_default()
+    }
+
+    /// Saves the GitHub sync repository (`owner/name`).
+    pub fn set_github_repo(&self, repo: &str) -> Result<String, String> {
+        crate::sync::transport::github::set_repo_in_store(&self.store, repo)
+    }
+
+    /// Whether a GitHub token is in the OS keychain (or the test environment).
+    pub fn github_token_saved(&self) -> bool {
+        crate::sync::transport::github::has_token()
+    }
+
+    /// Saves the GitHub token into the OS keychain.
+    pub fn save_github_token(&self, token: &str) -> Result<(), String> {
+        crate::sync::transport::github::save_token(token)
+    }
+
     /// Text typed but not saved in the Pine Studio, which sync must never overwrite.
     pub fn set_unsaved_scripts(&self, ids: HashSet<String>) {
         lock(&self.shared).unsaved_scripts = ids;

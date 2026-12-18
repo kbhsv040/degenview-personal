@@ -46,6 +46,18 @@ pub fn run_gui_with(
     service::update::install::wait_for_predecessor()?;
     crash_report::note("opening the database");
     let store = store::open_default()?;
+    let sync = sync.or_else(|| {
+        #[cfg(not(all(target_os = "macos", feature = "icloud")))]
+        {
+            Some(std::sync::Arc::new(sync::transport::github::GithubFactory::new(
+                store.clone(),
+            )) as std::sync::Arc<dyn TransportFactory>)
+        }
+        #[cfg(all(target_os = "macos", feature = "icloud"))]
+        {
+            None
+        }
+    });
     crash_report::note("database open");
     // Before the first request: every agent and live feed follows this proxy setting.
     service::net::proxy::init(&degenview_market_core::lock::lock(&store));
