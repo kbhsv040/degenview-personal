@@ -65,6 +65,9 @@ pub enum SyncAction {
     ResolveRemoteDeletion {
         reupload: bool,
     },
+    /// Save the GitHub sync repository in the database (from the Settings page, which draws
+    /// while the store is locked).
+    SaveGithubRepo(String),
 }
 
 /// Something only the user can decide.
@@ -188,6 +191,9 @@ struct Shared {
     apply_error: Option<String>,
     /// Why the last thing the user asked for did not happen, shown until they ask for another.
     host_error: Option<String>,
+    /// The GitHub sync repository shown on the Settings page; cached here because that page is
+    /// drawn while the store lock is held.
+    github_repo: String,
 }
 
 struct ApplyRetry {
@@ -374,6 +380,8 @@ impl SyncHost {
         };
         let shared = Arc::new(Mutex::new(Shared {
             view: Some(SyncView::initial(unavailable.clone())),
+            github_repo: crate::sync::transport::github::repo_from_store(&store)
+                .unwrap_or_default(),
             ..Default::default()
         }));
         let scripts = Arc::new(Mutex::new(scripts));
@@ -441,12 +449,17 @@ impl SyncHost {
 
     /// The GitHub sync repository saved on this computer, for the Settings page.
     pub fn github_repo(&self) -> String {
-        crate::sync::transport::github::repo_from_store(&self.store).unwrap_or_default()
+        lock(&self.shared).github_repo.clone()
     }
 
-    /// Saves the GitHub sync repository (`owner/name`).
+    /// Saves the GitHub sync repository (`owner/name`). Called from the Settings page, which
+    /// draws while the store is locked: the database write runs on the next `tick`.
     pub fn set_github_repo(&self, repo: &str) -> Result<String, String> {
-        crate::sync::transport::github::set_repo_in_store(&self.store, repo)
+        let repo = crate::sync::transport::github::clean_repo(repo)
+            .ok_or_else(|| "Use the form owner/repo, e.g. kbhsv040/degenview-sync.".to_string())?;
+        lock(&self.shared).github_repo = repo.clone();
+        self.act(SyncAction::SaveGithubRepo(repo.clone()));
+        Ok(repo)
     }
 
     /// Whether a GitHub token is in the OS keychain (or the test environment).
@@ -654,6 +667,22 @@ impl SyncHost {
     fn run(&self, action: SyncAction) {
         lock(&self.shared).host_error = None;
         match action {
+            SyncAction::SaveGithubRepo(repo) => {
+                if let Err(error) =
+                    crate::sync::transport::github::set_repo_in_store(&self.store, &repo)
+                {
+                    let message = tr!(
+                        "Could not save the GitHub repository: {error}",
+                        error = error
+                    )
+                    .to_string();
+                    let actual = crate::sync::transport::github::repo_from_store(&self.store)
+                        .unwrap_or_default();
+                    let mut shared = lock(&self.shared);
+                    shared.host_error = Some(message);
+                    shared.github_repo = actual;
+                }
+            }
             SyncAction::Enable => self.enable(),
             SyncAction::Disable => {
                 let result = account::disable(&lock(&self.store));
