@@ -1096,4 +1096,21 @@ mod tests {
         assert_eq!(Channel::Stable.key(), "stable");
         assert_eq!(Channel::ReleaseCandidate.key(), "rc");
     }
+
+    /// Hits GitHub: `cargo test -- --ignored the_personal_release_is_offered_live`.
+    #[test]
+    #[ignore = "queries GitHub"]
+    fn the_personal_release_is_offered_live() {
+        let outcome = check("0.6.0-rc.49", Channel::ReleaseCandidate, None);
+        match outcome {
+            UpdateOutcome::Available(release) => {
+                let offered = Version::parse(&release.version).expect("version");
+                let minimum = Version::parse("0.6.0-rc.50").expect("version");
+                assert!(offered >= minimum, "{}", release.version);
+                assert_eq!(release.manual_only, None);
+                assert!(release.asset.is_some(), "no installable asset for this platform");
+            }
+            other => panic!("the personal release was not offered: {other:?}"),
+        }
+    }
 }

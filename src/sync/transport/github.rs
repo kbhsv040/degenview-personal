@@ -1152,6 +1152,17 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "uses the real OS keyring"]
+    fn live_keychain_token_is_readable() {
+        println!(
+            "has_token={} saved_token_len={:?}",
+            has_token(),
+            saved_token().map(|t| t.len())
+        );
+        assert!(has_token());
+    }
+
+    #[test]
     #[ignore = "uses a real private GitHub repository and token from DEGENVIEW_GITHUB_SYNC_*"]
     fn live_round_trip_save_update_conflict_delete() {
         let repo = std::env::var(REPO_ENV).expect("sync repo");

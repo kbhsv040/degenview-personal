@@ -91,6 +91,13 @@ jobs:
             7z a "$GITHUB_WORKSPACE/dist/DegenView-${RELEASE_TAG}-${{ matrix.name }}.zip" degenview.exe
           )
 
+      - name: Build Windows installer
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          choco install innosetup --version 6.7.1 -y --no-progress
+          ./tools/windows-installer.sh "$RELEASE_TAG" target/release/degenview.exe x64
+
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: DegenView-${{ matrix.name }}

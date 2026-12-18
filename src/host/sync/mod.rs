@@ -398,8 +398,13 @@ impl SyncHost {
             // A database that now runs on other hardware becomes its own device before anything
             // syncs; when that cannot be done, syncing waits rather than using the old identity.
             // (The app has normally done this already, before it loaded anything; see
-            // `adopt_this_mac`.)
-            match account::check_device_identity(&lock(&host.store), (host.hardware)().as_deref()) {
+            // `adopt_this_mac`.) Drop the store guard before starting the worker: the transport
+            // factory reads its configuration from the store when the worker is created.
+            let identity = {
+                let store = lock(&host.store);
+                account::check_device_identity(&store, (host.hardware)().as_deref())
+            };
+            match identity {
                 Ok(_) => host.start_worker(),
                 Err(error) => host.refuse_to_start(&error),
             }

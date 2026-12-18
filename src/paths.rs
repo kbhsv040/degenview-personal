@@ -5,6 +5,12 @@
 use std::path::PathBuf;
 
 const APP_DIR: &str = "es.nico.degenview";
+/// On Windows the personal fork keeps its database apart from an installed upstream DegenView,
+/// so neither app opens or migrates the other's store.
+#[cfg(windows)]
+const DATA_DIR: &str = "es.nico.degenview.fork";
+#[cfg(not(windows))]
+const DATA_DIR: &str = APP_DIR;
 
 /// The app's data directory: `~/Library/Application Support` on macOS, `%APPDATA%` on Windows,
 /// `$XDG_DATA_HOME` (or `~/.local/share`) elsewhere.
@@ -20,7 +26,7 @@ pub fn data_dir() -> Option<PathBuf> {
             None => PathBuf::from(env("HOME")?).join(".local/share"),
         }
     };
-    Some(base.join(APP_DIR))
+    Some(base.join(DATA_DIR))
 }
 
 /// Overrides `cache_dir` (dev runs and manual verification against a scratch directory).
