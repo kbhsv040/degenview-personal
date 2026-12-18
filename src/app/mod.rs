@@ -23,6 +23,7 @@ use crate::app::tabs::TabSlot;
 use crate::app::tabs::TabState;
 use crate::app::window::settings_viewport_id;
 use crate::clock::now_ms;
+use crate::host::account::AccountHost;
 use crate::host::alert::AlertHost;
 use crate::host::editor_theme::EditorThemeHost;
 use crate::host::paper::PaperHost;
@@ -49,6 +50,7 @@ use crate::service::portfolio::quotes::PortfolioQuoteFeed;
 use crate::service::watchlist_quotes::{WatchlistQuoteBook, WatchlistQuoteCoordinator};
 use crate::store::SharedStore;
 use crate::store::watchlist::WatchlistStore;
+use crate::ui::account::AccountTab;
 use crate::ui::portfolio::tab::PortfolioTab;
 use crate::workspace::ChartWorkspace;
 use degenview_market_core::Timeframe;
@@ -75,6 +77,7 @@ enum AppAction {
     QuitDecided {
         proceed: bool,
     },
+    OpenAccount,
     OpenPortfolio,
     OpenPine,
     /// Open the Pine Studio on the source of a Pine logs message.
@@ -157,6 +160,8 @@ pub struct DegenViewApp {
     card_env: PortfolioCardEnv,
     portfolio: Arc<Mutex<PortfolioHost>>,
     paper: Arc<Mutex<PaperHost>>,
+    /// The Account tab's profiles, demo identification and overlay state.
+    account: Arc<Mutex<AccountHost>>,
     /// Live broker connections, shared by every window (never reachable from MCP or scripts).
     broker_host: Arc<crate::host::broker::BrokerHost>,
     /// The venues the user trades on (paper and each connected broker), shared by every window and
@@ -256,6 +261,7 @@ impl DegenViewApp {
 
         let portfolio = Arc::new(Mutex::new(PortfolioHost::load(store.clone())));
         let paper = Arc::new(Mutex::new(PaperHost::load(store.clone())));
+        let account = Arc::new(Mutex::new(AccountHost::load(store.clone())));
         // Live trading: shared by every window, outside the paper lock. A broker with saved
         // credentials connects now (on its own thread), so an account is live when it is wanted.
         let broker_host = crate::host::broker::BrokerHost::production(store.clone());
@@ -391,6 +397,7 @@ impl DegenViewApp {
                 next_id,
             )
         } else {
+            let mut has_account = false;
             let mut has_portfolio = false;
             let mut has_pine = false;
             let tabs = saved_tabs
@@ -406,6 +413,15 @@ impl DegenViewApp {
                             &creation.egui_ctx,
                         )),
                     ))),
+                    PersistedTab::Special(PersistedSpecialTab {
+                        id,
+                        kind: PersistedSpecialTabKind::Account,
+                    }) if !has_account => {
+                        has_account = true;
+                        Some(TabSlot::new(TabContent::Account(Box::new(
+                            AccountTab::new(id),
+                        ))))
+                    }
                     PersistedTab::Special(PersistedSpecialTab {
                         id,
                         kind: PersistedSpecialTabKind::Portfolio,
@@ -465,6 +481,7 @@ impl DegenViewApp {
             portfolio_quotes,
             portfolio,
             paper,
+            account,
             broker_host,
             trading_hub,
             settings_host,

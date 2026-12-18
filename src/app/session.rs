@@ -9,6 +9,7 @@ use std::time::{Duration, Instant};
 #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub(super) enum PersistedSpecialTabKind {
+    Account,
     Portfolio,
     Pine,
 }
@@ -178,6 +179,10 @@ fn persisted_session(tabs: &TabState) -> Result<PersistedSession, String> {
                 TabContent::Chart(workspace) => {
                     PersistedTab::Chart(Box::new(workspace.persisted()))
                 }
+                TabContent::Account(account) => PersistedTab::Special(PersistedSpecialTab {
+                    id: account.id(),
+                    kind: PersistedSpecialTabKind::Account,
+                }),
                 TabContent::Portfolio(portfolio) => PersistedTab::Special(PersistedSpecialTab {
                     id: portfolio.id(),
                     kind: PersistedSpecialTabKind::Portfolio,

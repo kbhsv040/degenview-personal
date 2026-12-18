@@ -37,6 +37,7 @@ pub mod sync;
 pub mod synced_drawing;
 pub mod timeframe_picker;
 pub mod timezone;
+pub mod trade_review;
 pub mod watchlist;
 pub mod webhook;
 
@@ -251,6 +252,20 @@ impl Store {
                 CREATE INDEX IF NOT EXISTS {table}_on_account ON {table} (account_id);"
             ))?;
         }
+
+        // Trade reviews: one row per closed trade, derived from the paper engine's part-closes
+        // and kept local (never synced). The payload carries the person's notes, tags and shots.
+        self.connection.execute_batch(
+            "CREATE TABLE IF NOT EXISTS trade_review (
+                id TEXT PRIMARY KEY,
+                account_id TEXT NOT NULL,
+                entry_timestamp INTEGER NOT NULL,
+                exit_timestamp INTEGER NOT NULL,
+                payload TEXT NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS trade_review_on_account
+                ON trade_review (account_id, exit_timestamp);",
+        )?;
 
         // Alerts: fired events (rewritten whole on each snapshot save) and the GUI -> runtime
         // command queue (deleted once applied).

@@ -1307,9 +1307,122 @@ pub fn clipboard_picture() -> Option<Vec<u8>> {
     picture_on(&objc2_app_kit::NSPasteboard::generalPasteboard())
 }
 
-#[cfg(not(target_os = "macos"))]
+#[cfg(target_os = "macos")]
+pub fn clipboard_has_picture() -> bool {
+    clipboard_picture().is_some()
+}
+
+/// Whether the clipboard holds a picture, without encoding it. Used to decide whether Ctrl+V
+/// belongs to the review sheet or to a focused text field.
+#[cfg(target_os = "linux")]
+pub fn clipboard_has_picture() -> bool {
+    wayland_image_mime().is_some() || arboard_has_image() || x11_image_mime().is_some()
+}
+
+#[cfg(target_os = "linux")]
+pub fn clipboard_picture() -> Option<Vec<u8>> {
+    wayland_picture()
+        .or_else(arboard_picture)
+        .or_else(x11_picture)
+}
+
+#[cfg(target_os = "linux")]
+fn wayland_image_mime() -> Option<String> {
+    if std::env::var_os("WAYLAND_DISPLAY").is_none() {
+        return None;
+    }
+    let output = std::process::Command::new("wl-paste")
+        .arg("--list-types")
+        .output()
+        .ok()?;
+    if !output.status.success() {
+        return None;
+    }
+    let types = String::from_utf8_lossy(&output.stdout);
+    for wanted in ["image/png", "image/jpeg"] {
+        if types.lines().any(|line| line.trim() == wanted) {
+            return Some(wanted.to_owned());
+        }
+    }
+    types
+        .lines()
+        .map(str::trim)
+        .find(|line| line.starts_with("image/"))
+        .map(str::to_owned)
+}
+
+#[cfg(target_os = "linux")]
+fn wayland_picture() -> Option<Vec<u8>> {
+    let mime = wayland_image_mime()?;
+    let output = std::process::Command::new("wl-paste")
+        .arg("--type")
+        .arg(&mime)
+        .arg("--no-newline")
+        .output()
+        .ok()?;
+    (output.status.success() && !output.stdout.is_empty()).then_some(output.stdout)
+}
+
+#[cfg(target_os = "linux")]
+fn arboard_has_image() -> bool {
+    arboard::Clipboard::new()
+        .ok()
+        .and_then(|mut clipboard| clipboard.get_image().ok())
+        .is_some()
+}
+
+#[cfg(target_os = "linux")]
+fn arboard_picture() -> Option<Vec<u8>> {
+    let mut clipboard = arboard::Clipboard::new().ok()?;
+    let picture = clipboard.get_image().ok()?;
+    let width = u32::try_from(picture.width).ok()?;
+    let height = u32::try_from(picture.height).ok()?;
+    let rgba = image::RgbaImage::from_raw(width, height, picture.bytes.into_owned())?;
+    let mut png = Vec::new();
+    image::DynamicImage::ImageRgba8(rgba)
+        .write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png)
+        .ok()?;
+    Some(png)
+}
+
+#[cfg(target_os = "linux")]
+fn x11_image_mime() -> Option<String> {
+    if std::env::var_os("DISPLAY").is_none() {
+        return None;
+    }
+    let output = std::process::Command::new("xclip")
+        .args(["-selection", "clipboard", "-t", "TARGETS", "-o"])
+        .output()
+        .ok()?;
+    if !output.status.success() {
+        return None;
+    }
+    let targets = String::from_utf8_lossy(&output.stdout);
+    targets
+        .lines()
+        .map(str::trim)
+        .find(|line| line.starts_with("image/"))
+        .map(str::to_owned)
+}
+
+#[cfg(target_os = "linux")]
+fn x11_picture() -> Option<Vec<u8>> {
+    let mime = x11_image_mime()?;
+    let output = std::process::Command::new("xclip")
+        .args(["-selection", "clipboard", "-t", &mime, "-o"])
+        .output()
+        .ok()?;
+    (output.status.success() && !output.stdout.is_empty()).then_some(output.stdout)
+}
+
+#[cfg(not(any(target_os = "macos", target_os = "linux")))]
 pub fn clipboard_picture() -> Option<Vec<u8>> {
     None
+}
+
+#[cfg(not(any(target_os = "macos", target_os = "linux")))]
+pub fn clipboard_has_picture() -> bool {
+    false
 }
 
 #[cfg(target_os = "macos")]

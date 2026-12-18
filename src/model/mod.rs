@@ -1,3 +1,4 @@
+pub mod account;
 pub mod alert;
 pub mod annotation;
 pub mod broker;
@@ -23,6 +24,7 @@ pub mod session_stats;
 pub mod setup;
 pub mod tab;
 pub mod timezone;
+pub mod trade_review;
 pub mod tradingview;
 pub mod watchlist;
 pub mod webhook;

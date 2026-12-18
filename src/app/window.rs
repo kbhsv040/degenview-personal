@@ -68,6 +68,7 @@ pub(super) struct WindowEnv {
     pub(super) portfolio_host: Arc<Mutex<PortfolioHost>>,
     pub(super) card_env: PortfolioCardEnv,
     pub(super) paper_host: Arc<Mutex<PaperHost>>,
+    pub(super) account_host: Arc<Mutex<crate::host::account::AccountHost>>,
     pub(super) trading_hub: Arc<crate::host::trading::TradingHub>,
     pub(super) alert_host: Arc<Mutex<AlertHost>>,
     pub(super) alert_fx: SharedFxRates,
@@ -150,6 +151,27 @@ fn show_window(
         })
         .collect();
     let update = env.updates.view_for(&ctx);
+    let account_badge = {
+        let paper = env.paper_host.lock().ok();
+        let host = env.account_host.lock().ok();
+        match (paper, host) {
+            (Some(paper), Some(host)) => {
+                let snapshot = paper.snapshot();
+                let account = snapshot
+                    .selected_account_id
+                    .and_then(|id| snapshot.accounts.iter().find(|account| account.id == id))
+                    .or_else(|| snapshot.accounts.first());
+                account.map(|account| {
+                    let profile = host.profile(account);
+                    tab_bar::AccountBadge {
+                        label: profile.handle_text(),
+                        avatar: profile.avatar,
+                    }
+                })
+            }
+            _ => None,
+        }
+    };
     let output = tab_bar::panel()
         .show(ui, |ui| {
             TabBar {
@@ -161,6 +183,7 @@ fn show_window(
                 quotes: &env.quote_book,
                 style: env.tabs.titles().style(),
                 update: Some(&update),
+                account: account_badge,
             }
             .show(ui)
         })
@@ -212,6 +235,34 @@ fn show_window(
         tab_bar::TabBarEvent::SetTitleStyle(style) => {
             // A failed write leaves the choice in force until the app quits.
             let _ = env.tabs.titles().set(None, *style);
+            false
+        }
+        tab_bar::TabBarEvent::OpenAccount => {
+            if let Ok(mut pending) = env.app_actions.lock() {
+                pending.push(AppAction::OpenAccount);
+            }
+            ctx.request_repaint_of(egui::ViewportId::ROOT);
+            false
+        }
+        tab_bar::TabBarEvent::OpenPortfolio => {
+            if let Ok(mut pending) = env.app_actions.lock() {
+                pending.push(AppAction::OpenPortfolio);
+            }
+            ctx.request_repaint_of(egui::ViewportId::ROOT);
+            false
+        }
+        tab_bar::TabBarEvent::OpenPine => {
+            if let Ok(mut pending) = env.app_actions.lock() {
+                pending.push(AppAction::OpenPine);
+            }
+            ctx.request_repaint_of(egui::ViewportId::ROOT);
+            false
+        }
+        tab_bar::TabBarEvent::ToggleAccountOverlay => {
+            if let Ok(mut host) = env.account_host.lock() {
+                host.toggle_overlay();
+            }
+            ctx.request_repaint();
             false
         }
         _ => true,
@@ -274,6 +325,21 @@ fn show_window(
     ui.push_id(window.active, |ui| {
         show_tab(ui, env, window.active, &content, chart_info);
     });
+    if focused {
+        let open_account = if let (Ok(mut paper), Ok(mut host)) =
+            (env.paper_host.lock(), env.account_host.lock())
+        {
+            crate::ui::account::show_overlay(&ctx, &mut paper, &mut host)
+        } else {
+            false
+        };
+        if open_account {
+            if let Ok(mut pending) = env.app_actions.lock() {
+                pending.push(AppAction::OpenAccount);
+            }
+            ctx.request_repaint_of(egui::ViewportId::ROOT);
+        }
+    }
 }
 
 /// Says the open tabs could not be saved, with the raw error to copy into a bug report. Only the
@@ -374,6 +440,7 @@ impl DegenViewApp {
             portfolio_host: Arc::clone(&self.portfolio),
             card_env: self.card_env.clone(),
             paper_host: Arc::clone(&self.paper),
+            account_host: Arc::clone(&self.account),
             trading_hub: Arc::clone(&self.trading_hub),
             alert_host: Arc::clone(self.alerts.host()),
             alert_fx: self.alerts.fx_shared().clone(),

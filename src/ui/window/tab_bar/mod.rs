@@ -41,6 +41,7 @@ const MIN_TAB_WIDTH: f32 = 52.0;
 const MAX_TAB_WIDTH: f32 = 300.0;
 const NEW_BUTTON_WIDTH: f32 = 34.0;
 const SETTINGS_BUTTON_WIDTH: f32 = 34.0;
+const ACCOUNT_BUTTON_WIDTH: f32 = 34.0;
 const LINK_BUTTON_WIDTH: f32 = 30.0;
 /// The user guide. Linked from Settings ▸ About on every platform and, on macOS, from the Help
 /// menu.
@@ -74,6 +75,14 @@ pub fn panel() -> egui::Panel {
         .exact_size(HEIGHT)
         .frame(egui::Frame::new())
         .show_separator_line(false)
+}
+
+/// The avatar at the strip's right end: the handle as its fallback monogram and, once chosen, the
+/// person's picture. The strip only draws it; the app supplies it from the Account host.
+#[derive(Clone, Debug)]
+pub struct AccountBadge {
+    pub label: String,
+    pub avatar: Option<std::path::PathBuf>,
 }
 
 /// What a tab shows.
@@ -132,6 +141,8 @@ pub struct TabBar<'a> {
     pub style: TabTitleStyle,
     /// The app's update state; a mark shows at the strip's right end while there is news.
     pub update: Option<&'a UpdateView>,
+    /// The account avatar; `None` still draws the bare person mark.
+    pub account: Option<AccountBadge>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -139,6 +150,14 @@ pub enum TabBarEvent {
     Select(TabId),
     Close(TabId),
     New,
+    /// Open the Account tab.
+    OpenAccount,
+    /// Open the Portfolio tab.
+    OpenPortfolio,
+    /// Open the Pine Studio.
+    OpenPine,
+    /// The avatar was clicked: open or close the account overlay.
+    ToggleAccountOverlay,
     /// The settings button was clicked (Windows and Linux; macOS has Settings in its menu).
     OpenSettings,
     /// The update mark was clicked: the app decides what that means for the update's phase.
@@ -232,10 +251,11 @@ impl TabBar<'_> {
         let controls_left = full.right() - chrome::trailing_inset();
         let links_left = controls_left - LINKS_WIDTH;
         let settings_left = links_left - settings_button_width();
+        let account_left = settings_left - ACCOUNT_BUTTON_WIDTH;
         let strip = Rect::from_min_max(
             pos2(full.left() + chrome::leading_inset(fullscreen), full.top()),
             pos2(
-                settings_left
+                account_left
                     - update
                         .as_ref()
                         .map_or(0.0, update_indicator::Layout::reserved),
@@ -348,9 +368,36 @@ impl TabBar<'_> {
             Icon::Plus,
             theme::text_secondary(),
         );
-        if new_tab.clicked() {
-            events.push(TabBarEvent::New);
-        }
+        let plus_rows = [
+            tr!("New chart"),
+            tr!("Account"),
+            tr!("Portfolio"),
+            tr!("Pine Studio"),
+        ];
+        kit::fitted_menu(
+            ui,
+            &new_tab,
+            egui::RectAlign::BOTTOM_START,
+            &plus_rows,
+            |ui| {
+                if kit::menu_item(ui, Icon::Plus, tr!("New chart"), true, false) {
+                    ui.close();
+                    events.push(TabBarEvent::New);
+                }
+                if kit::menu_item(ui, Icon::PersonCircle, tr!("Account"), true, false) {
+                    ui.close();
+                    events.push(TabBarEvent::OpenAccount);
+                }
+                if kit::menu_item(ui, Icon::Briefcase, tr!("Portfolio"), true, false) {
+                    ui.close();
+                    events.push(TabBarEvent::OpenPortfolio);
+                }
+                if kit::menu_item(ui, Icon::AngleBrackets, tr!("Pine Studio"), true, false) {
+                    ui.close();
+                    events.push(TabBarEvent::OpenPine);
+                }
+            },
+        );
 
         if let Some(incoming) = &self.drag.incoming {
             let rect = Rect::from_min_size(
@@ -370,6 +417,40 @@ impl TabBar<'_> {
                 &incoming.tab,
                 look,
             );
+        }
+
+        let account_rect = Rect::from_min_size(
+            pos2(account_left + 2.0, full.top() + 5.0),
+            vec2(ACCOUNT_BUTTON_WIDTH - 4.0, full.height() - 8.0),
+        );
+        let account_button = ui.interact(
+            account_rect,
+            self.id("account-avatar"),
+            chrome::title_bar_button(),
+        );
+        let account_button = crate::ui::accessibility::label(account_button, tr!("Account"))
+            .on_hover_text(tr!("Account"));
+        if account_button.hovered() {
+            painter.rect_filled(account_rect, 6.0, theme::ink(18));
+        }
+        let avatar_rect = Rect::from_center_size(account_rect.center(), Vec2::splat(21.0));
+        let fallback = self
+            .account
+            .as_ref()
+            .map_or_else(|| "A".to_owned(), |account| account.label.clone());
+        kit::monogram_with(ui, avatar_rect, &fallback, 0.42, Some(kit::BOLD));
+        if let Some(path) = self
+            .account
+            .as_ref()
+            .and_then(|account| account.avatar.as_ref())
+        {
+            egui::Image::new(format!("file://{}", path.to_string_lossy()))
+                .fit_to_exact_size(avatar_rect.size())
+                .corner_radius(11)
+                .paint_at(ui, avatar_rect);
+        }
+        if account_button.clicked() {
+            events.push(TabBarEvent::ToggleAccountOverlay);
         }
 
         if settings_button_width() > 0.0 {

@@ -11,6 +11,7 @@ use crate::model::tab::windows::{LAST_WINDOW_QUITS, WindowId};
 use crate::model::watchlist::WatchlistInstrument;
 use crate::pine_studio::{ExitReason, PineStudio, PineStudioAction};
 use crate::service::watchlist_quotes::{WatchlistQuoteBook, WatchlistQuoteCoordinator};
+use crate::ui::account::AccountTab;
 use crate::ui::icons::Icon;
 use crate::ui::portfolio::tab::PortfolioTab;
 use crate::ui::window::tab_bar::TabView;
@@ -23,6 +24,7 @@ use std::sync::{Arc, Mutex};
 
 pub(super) enum TabContent {
     Chart(Box<ChartWorkspace>),
+    Account(Box<AccountTab>),
     Portfolio(Box<PortfolioTab>),
     Pine(Box<PineStudio>),
 }
@@ -31,6 +33,7 @@ impl TabContent {
     pub(super) fn id(&self) -> u64 {
         match self {
             Self::Chart(workspace) => workspace.id(),
+            Self::Account(account) => account.id(),
             Self::Portfolio(portfolio) => portfolio.id(),
             Self::Pine(pine) => pine.id(),
         }
@@ -39,6 +42,7 @@ impl TabContent {
     pub(super) fn title(&self) -> String {
         match self {
             Self::Chart(workspace) => workspace.title(),
+            Self::Account(account) => account.title().to_owned(),
             Self::Portfolio(portfolio) => portfolio.title().to_owned(),
             Self::Pine(pine) => pine.title(),
         }
@@ -47,6 +51,7 @@ impl TabContent {
     pub(super) fn icon(&self) -> Icon {
         match self {
             Self::Chart(_) => Icon::ChartLine,
+            Self::Account(_) => Icon::PersonCircle,
             Self::Portfolio(_) => Icon::Briefcase,
             Self::Pine(_) => Icon::AngleBrackets,
         }
@@ -140,6 +145,12 @@ pub(super) fn show_tab(
                         AppAction::MoveAlert { alert, baseline }
                     }
                 }));
+            }
+        }
+        TabContent::Account(account) => {
+            if let (Ok(mut paper), Ok(mut host)) = (env.paper_host.lock(), env.account_host.lock())
+            {
+                account.ui(ui, &mut paper, &mut host);
             }
         }
         TabContent::Portfolio(portfolio) => {
@@ -672,6 +683,20 @@ impl DegenViewApp {
                 ctx,
             ),
         )));
+        self.tabs.register(slot, None);
+    }
+
+    pub(super) fn open_account(&mut self, ctx: &egui::Context) {
+        if let Some(id) = self
+            .tabs
+            .find(|content| matches!(content, TabContent::Account(_)))
+        {
+            self.tabs.show(ctx, id);
+            return;
+        }
+
+        let id = self.tabs.allocate_id();
+        let slot = TabSlot::new(TabContent::Account(Box::new(AccountTab::new(id))));
         self.tabs.register(slot, None);
     }
 

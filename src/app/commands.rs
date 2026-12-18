@@ -126,6 +126,7 @@ impl DegenViewApp {
                         self.call_off_quit();
                     }
                 }
+                AppAction::OpenAccount => self.open_account(ctx),
                 AppAction::OpenPortfolio => self.open_portfolio(ctx),
                 AppAction::OpenPine => self.open_pine(ctx),
                 AppAction::ScriptsImported => self.sync.note_scripts_changed(),

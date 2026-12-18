@@ -545,6 +545,10 @@ impl TabWindowHost {
                 // Not about the window host: the window answers these itself (the update host,
                 // and the titles, which belong to the tab and the app).
                 TabBarEvent::UpdateClicked
+                | TabBarEvent::OpenAccount
+                | TabBarEvent::OpenPortfolio
+                | TabBarEvent::OpenPine
+                | TabBarEvent::ToggleAccountOverlay
                 | TabBarEvent::SetCustomTitle { .. }
                 | TabBarEvent::SetTitleStyle(_)
                 | TabBarEvent::SetLink { .. }

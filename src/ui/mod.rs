@@ -1,4 +1,5 @@
 pub mod accessibility;
+pub mod account;
 pub mod alert;
 pub mod broker;
 pub mod chart;

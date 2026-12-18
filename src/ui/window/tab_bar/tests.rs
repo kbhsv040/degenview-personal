@@ -67,6 +67,7 @@ fn the_tab_menu_ends_with_the_tab_linking_section() {
                 quotes: &quotes,
                 style: TabTitleStyle::default(),
                 update: None,
+                account: None,
             }
             .show(ui);
             events.extend(shown.events);
@@ -183,6 +184,7 @@ fn gallery_of_the_tab_menu() {
                         quotes: &quotes,
                         style: TabTitleStyle::default(),
                         update: None,
+                        account: None,
                     }
                     .show(ui);
                 })
@@ -269,6 +271,7 @@ fn the_tab_strip_and_its_menu_draw_in_the_pseudo_locale() {
                         quotes: &quotes,
                         style: TabTitleStyle::default(),
                         update: None,
+                        account: None,
                     }
                     .show(ui);
                 })
@@ -350,6 +353,7 @@ fn a_tab_that_cannot_be_linked_has_no_section() {
                 quotes: &quotes,
                 style: TabTitleStyle::default(),
                 update: None,
+                account: None,
             }
             .show(ui);
         });
@@ -402,6 +406,7 @@ fn strip_with(update: Option<&UpdateView>) -> Rect {
             quotes: &quotes,
             style: TabTitleStyle::default(),
             update,
+            account: None,
         }
         .show(ui)
         .strip;
@@ -463,6 +468,7 @@ fn paint_strip_linked(
             quotes: &quotes,
             style,
             update: None,
+            account: None,
         }
         .show(ui);
     });
@@ -571,6 +577,7 @@ fn strip_over_bar(ui: &mut egui::Ui, quotes: &WatchlistQuoteBook, active: TabId)
             quotes,
             style: TabTitleStyle::default(),
             update: None,
+            account: None,
         }
         .show(ui);
     });
@@ -763,6 +770,7 @@ fn a_scrolled_strip_still_paints_and_reports_where_it_is() {
                     quotes: &quotes,
                     style: TabTitleStyle::default(),
                     update: None,
+                    account: None,
                 }
                 .show(ui);
                 scrolls.push(output.scroll);

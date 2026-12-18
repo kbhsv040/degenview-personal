@@ -60,13 +60,18 @@ pub fn date_label(ms: i64) -> String {
 
 /// The header's second line: "Version 0.1.0 - Oct 11, 2026".
 pub fn header_subtitle(build_ms: Option<i64>) -> String {
-    match build_ms {
+    let version = match build_ms {
         Some(ms) => tr!(
             "Version {version} - {date}",
             version = VERSION,
             date = date_label(ms)
         ),
         None => tr!("Version {version}", version = VERSION),
+    };
+    if crate::build_info::IS_FORK {
+        tr!("{version} · Fork build", version = version)
+    } else {
+        version
     }
 }
 
@@ -1080,9 +1085,12 @@ mod tests {
         assert_eq!(date_label(ms), "Oct 11, 2026");
         assert_eq!(
             header_subtitle(Some(ms)),
-            format!("Version {VERSION} - Oct 11, 2026")
+            format!("Version {VERSION} - Oct 11, 2026 · Fork build")
         );
-        assert_eq!(header_subtitle(None), format!("Version {VERSION}"));
+        assert_eq!(
+            header_subtitle(None),
+            format!("Version {VERSION} · Fork build")
+        );
         assert_eq!(
             clipboard_summary(None),
             format!("DegenView {VERSION} ({BUILD_ID})")

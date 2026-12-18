@@ -32,6 +32,10 @@ msgstr ""
 msgid "\"{section}\" is not an object, so none of it was read."
 msgstr ""
 
+#: src/ui/account/profile.rs
+msgid "#17C972 or leave it empty for the app's green."
+msgstr ""
+
 #: src/model/labels.rs
 msgid "$100K and up"
 msgstr ""
@@ -565,6 +569,10 @@ msgstr ""
 msgid "ABOUT"
 msgstr ""
 
+#: src/ui/account/review.rs
+msgid "ADX"
+msgstr ""
+
 #: src/model/pine/bundled/mod.rs
 msgid "ADX / DMI"
 msgstr ""
@@ -626,6 +634,7 @@ msgid "API token or key"
 msgstr ""
 
 #: src/model/pine/bundled/mod.rs
+#: src/ui/account/review.rs
 msgid "ATR"
 msgstr ""
 
@@ -680,14 +689,21 @@ msgid "Accession {number}"
 msgstr ""
 
 #: src/trading/confirm.rs
+#: src/ui/account/overlay.rs
+#: src/ui/account/tab.rs
 #: src/ui/drawing/properties/forecast_pages.rs
 #: src/ui/drawing/properties/tests.rs
 #: src/ui/settings/brokers.rs
+#: src/ui/window/tab_bar/mod.rs
 msgid "Account"
 msgstr ""
 
 #: src/ui/settings/api_keys.rs
 msgid "Account ID"
+msgstr ""
+
+#: src/ui/account/journal.rs
+msgid "Account activity"
 msgstr ""
 
 #: src/ui/paper/account_sheet.rs
@@ -2054,6 +2070,10 @@ msgstr ""
 msgid "Available funds as a share of equity"
 msgstr ""
 
+#: src/ui/account/profile.rs
+msgid "Avatar"
+msgstr ""
+
 #: src/pine_studio/profiler/marks.rs
 msgid "Average"
 msgstr ""
@@ -2105,6 +2125,10 @@ msgstr ""
 
 #: src/ui/chart/card/values_tooltip.rs
 msgid "BB upper"
+msgstr ""
+
+#: src/ui/account/review.rs
+msgid "BBW percentile"
 msgstr ""
 
 #: src/ui/broker/chart_trading.rs
@@ -2161,6 +2185,10 @@ msgstr ""
 msgid "Background color"
 msgstr ""
 
+#: src/ui/account/profile.rs
+msgid "Background picture"
+msgstr ""
+
 #: src/ui/chart/settings/canvas.rs
 msgid "Background preview, a gradient"
 msgstr ""
@@ -2197,8 +2225,16 @@ msgstr ""
 msgid "Band color"
 msgstr ""
 
+#: src/ui/account/review.rs
+msgid "Band position"
+msgstr ""
+
 #: src/ui/drawing/properties/forecast_pages.rs
 msgid "Band {number}"
+msgstr ""
+
+#: src/ui/account/review.rs
+msgid "Bands"
 msgstr ""
 
 #: src/model/chart/context/mod.rs
@@ -2738,6 +2774,10 @@ msgstr ""
 msgid "CCI"
 msgstr ""
 
+#: src/ui/account/review.rs
+msgid "CHOP"
+msgstr ""
+
 #: src/ui/chart/cmc_gauge.rs
 msgid "CMC Altcoin Season Index, {value} out of 100, {classification}."
 msgstr ""
@@ -2813,6 +2853,7 @@ msgstr ""
 
 #: src/pine_studio/profiler/ui.rs
 #: src/pine_studio/sheets.rs
+#: src/ui/account/review.rs
 #: src/ui/alert/editor.rs
 #: src/ui/alert/pine_editor.rs
 #: src/ui/broker/panel.rs
@@ -3398,6 +3439,10 @@ msgstr ""
 msgid "Choose Folder…"
 msgstr ""
 
+#: src/ui/account/profile.rs
+msgid "Choose Picture…"
+msgstr ""
+
 #: src/host/tradingview/mod.rs
 msgid "Choose TradingView’s data folder"
 msgstr ""
@@ -3440,6 +3485,10 @@ msgstr ""
 
 #: src/workspace/drawing/content.rs
 msgid "Choose a picture"
+msgstr ""
+
+#: src/ui/account/profile.rs
+msgid "Choose a picture for the account"
 msgstr ""
 
 #: src/ui/replay/bar.rs
@@ -3505,6 +3554,10 @@ msgstr ""
 
 #: src/ui/trade/connect_list.rs
 msgid "Choose where to trade"
+msgstr ""
+
+#: src/ui/account/profile.rs
+msgid "Choosing Picture…"
 msgstr ""
 
 #: src/model/drawings/style.rs
@@ -3813,6 +3866,7 @@ msgstr[1] ""
 msgid "Close {title}"
 msgstr ""
 
+#: src/ui/account/trades.rs
 #: src/ui/paper/tables.rs
 msgid "Closed"
 msgstr ""
@@ -3822,6 +3876,7 @@ msgid "Closed P&L: {amount}"
 msgstr ""
 
 #: src/pine_studio/drawer/figures.rs
+#: src/ui/account/trades.rs
 #: src/ui/pine/report.rs
 msgid "Closed trades"
 msgstr ""
@@ -3957,6 +4012,7 @@ msgstr ""
 msgid "Comments"
 msgstr ""
 
+#: src/ui/account/review.rs
 #: src/ui/paper/account_sheet.rs
 msgid "Commission"
 msgstr ""
@@ -4477,6 +4533,10 @@ msgstr ""
 msgid "Could not create {name}: {error}"
 msgstr ""
 
+#: src/ui/account/profile.rs
+msgid "Could not create {path}: {error}"
+msgstr ""
+
 #: src/host/sync/mod.rs
 msgid "Could not dismiss those notes: {error}"
 msgstr ""
@@ -4599,6 +4659,10 @@ msgstr ""
 
 #: src/host/language/mod.rs
 msgid "Could not save the language: {error}"
+msgstr ""
+
+#: src/ui/account/profile.rs
+msgid "Could not save the picture {path}: {error}"
 msgstr ""
 
 #: src/host/settings/forms.rs
@@ -4810,6 +4874,12 @@ msgstr ""
 msgid "Create Your First Script"
 msgstr ""
 
+#: src/ui/account/tab.rs
+msgid ""
+"Create a demo account with 10,000 USD and start with a clean room. Account 1 "
+"is never touched."
+msgstr ""
+
 #: src/ui/settings/api_keys.rs
 msgid "Create a free Alpaca account."
 msgstr ""
@@ -4866,6 +4936,10 @@ msgstr ""
 msgid "Create an Oanda account."
 msgstr ""
 
+#: src/ui/account/tab.rs
+msgid "Create demo account"
+msgstr ""
+
 #: src/ui/paper/header.rs
 msgid "Create one to practise trading with simulated money."
 msgstr ""
@@ -4876,6 +4950,10 @@ msgstr ""
 
 #: src/ui/workspace/toolbar.rs
 msgid "Create price alert"
+msgstr ""
+
+#: src/ui/account/tab.rs
+msgid "Create the 10k USD demo account"
 msgstr ""
 
 #: src/ui/settings/mcp/clients.rs
@@ -5056,6 +5134,10 @@ msgstr ""
 msgid "Current sentiment gauge"
 msgstr ""
 
+#: src/ui/account/overview.rs
+msgid "Current {price}"
+msgstr ""
+
 #: src/model/drawings/tool.rs
 msgid "Cursor"
 msgstr ""
@@ -5075,6 +5157,10 @@ msgstr ""
 #: src/ui/chart/settings/overlay.rs
 #: src/ui/settings/pine_studio/mod.rs
 msgid "Custom"
+msgstr ""
+
+#: src/ui/account/profile.rs
+msgid "Custom accent"
 msgstr ""
 
 #: src/model/mcp/activity.rs
@@ -5577,6 +5663,14 @@ msgstr ""
 msgid "Delta"
 msgstr ""
 
+#: src/ui/account/tab.rs
+msgid "Demo 10k"
+msgstr ""
+
+#: src/host/account/mod.rs
+msgid "Demo account created with 10,000 USD. Account 1 was left untouched."
+msgstr ""
+
 #: src/model/cursor/mod.rs
 msgid "Demonstration"
 msgstr ""
@@ -5754,6 +5848,7 @@ msgid "Disjoint channel"
 msgstr ""
 
 #: src/pine_studio/ai/panel.rs
+#: src/ui/account/tab.rs
 #: src/ui/alert/banner.rs
 #: src/ui/kit/error_notice.rs
 #: src/ui/paper/panel/mod.rs
@@ -6147,6 +6242,18 @@ msgstr ""
 msgid "EMA"
 msgstr ""
 
+#: src/ui/account/review.rs
+msgid "EMA 20"
+msgstr ""
+
+#: src/ui/account/review.rs
+msgid "EMA 50"
+msgstr ""
+
+#: src/ui/account/review.rs
+msgid "EMA distance"
+msgstr ""
+
 #: src/model/chart/context/mod.rs
 msgid "EMA period"
 msgstr ""
@@ -6340,6 +6447,10 @@ msgstr ""
 
 #: src/ui/trade/tables.rs
 msgid "Edit price or size"
+msgstr ""
+
+#: src/ui/account/tab.rs
+msgid "Edit profile"
 msgstr ""
 
 #: src/trading/broker/backend.rs
@@ -6651,9 +6762,15 @@ msgstr ""
 msgid "Entire layout"
 msgstr ""
 
+#: src/ui/account/review.rs
+#: src/ui/account/trades.rs
 #: src/ui/drawing/properties/coordinates.rs
 #: src/ui/paper/tables.rs
 msgid "Entry"
+msgstr ""
+
+#: src/ui/account/review.rs
+msgid "Entry context"
 msgstr ""
 
 #: src/ui/mcp/activity.rs
@@ -6671,6 +6788,7 @@ msgstr ""
 #: src/pine_studio/drawer/figures.rs
 #: src/trading/broker/backend.rs
 #: src/trading/paper/stats.rs
+#: src/ui/account/overview.rs
 #: src/ui/pine/report.rs
 #: src/ui/trade/stats_strip.rs
 msgid "Equity"
@@ -6839,6 +6957,8 @@ msgstr ""
 msgid "Exhibits"
 msgstr ""
 
+#: src/ui/account/review.rs
+#: src/ui/account/trades.rs
 #: src/ui/paper/tables.rs
 msgid "Exit"
 msgstr ""
@@ -7268,6 +7388,7 @@ msgstr ""
 msgid "Fills"
 msgstr ""
 
+#: src/ui/account/journal.rs
 #: src/ui/paper/tables.rs
 msgid "Fills, rejections and account changes are written here."
 msgstr ""
@@ -7849,6 +7970,14 @@ msgstr ""
 msgid "Go to line {line}"
 msgstr ""
 
+#: src/ui/account/calendar.rs
+msgid "Go to next month"
+msgstr ""
+
+#: src/ui/account/calendar.rs
+msgid "Go to previous month"
+msgstr ""
+
 #: src/pine_studio/debug/panel/lists.rs
 msgid ""
 "Goes to the Logs tab. {example} shows its value; {open} and {close} are "
@@ -8377,6 +8506,10 @@ msgstr ""
 msgid "How far the bar moved, beside the chart's title."
 msgstr ""
 
+#: src/ui/account/review.rs
+msgid "How it ended"
+msgstr ""
+
 #: src/pine_studio/profiler/marks.rs
 msgid "How it was measured"
 msgstr ""
@@ -8511,6 +8644,10 @@ msgid ""
 "Ichimoku Kinko Hyo draws a conversion and a base line and a cloud between two "
 "leading spans shifted forward. Price above the cloud is bullish, below is "
 "bearish, inside is indecision. The lagging span is not drawn."
+msgstr ""
+
+#: src/ui/account/profile.rs
+msgid "Identity"
 msgstr ""
 
 #: src/ui/settings/window.rs
@@ -8925,6 +9062,10 @@ msgstr ""
 msgid "Invert scale"
 msgstr ""
 
+#: src/ui/account/overlay.rs
+msgid "Invested"
+msgstr ""
+
 #: src/pine_studio/drawer/intro.rs
 msgid "It appears here as a control, grouped as you set."
 msgstr ""
@@ -9019,6 +9160,7 @@ msgstr ""
 msgid "Japanese Yen"
 msgstr ""
 
+#: src/ui/account/tab.rs
 #: src/ui/paper/tables.rs
 msgid "Journal"
 msgstr ""
@@ -9360,6 +9502,10 @@ msgstr ""
 msgid "Latest results"
 msgstr ""
 
+#: src/ui/account/overview.rs
+msgid "Latest trades"
+msgstr ""
+
 #: src/ui/settings/sync.rs
 msgid "Latest {when}"
 msgstr ""
@@ -9462,6 +9608,10 @@ msgstr ""
 msgid ""
 "Lets AI assistants and automation on this computer inspect DegenView, within "
 "the permissions below. Off until you turn it on."
+msgstr ""
+
+#: src/ui/account/profile.rs
+msgid "Letters, digits, dots, dashes and underscores."
 msgstr ""
 
 #: src/ui/drawing/properties/coordinates.rs
@@ -9808,6 +9958,10 @@ msgstr ""
 msgid "Live market value"
 msgstr ""
 
+#: src/ui/account/overview.rs
+msgid "Live now"
+msgstr ""
+
 #: src/ui/setup/words.rs
 msgid ""
 "Live quotes and candles for US stocks and ETFs from an official feed, with "
@@ -10017,6 +10171,7 @@ msgid "Logs · {range}"
 msgstr ""
 
 #: src/pine_studio/drawer/trades.rs
+#: src/ui/account/review.rs
 #: src/ui/drawing/layer/forecast_shapes.rs
 #: src/ui/market_flow/mod.rs
 #: src/ui/pine/report.rs
@@ -10190,6 +10345,7 @@ msgstr ""
 
 #: src/model/watchlist/mod.rs
 #: src/pine_studio/ai/panel.rs
+#: src/ui/account/review.rs
 #: src/ui/portfolio/transactions.rs
 #: src/ui/settings/network/mod.rs
 msgid "Manual"
@@ -10224,6 +10380,10 @@ msgstr ""
 #: src/ui/chart/settings/events.rs
 msgid ""
 "Mark corporate events along the bottom of the chart. Prices are not changed."
+msgstr ""
+
+#: src/ui/account/review.rs
+msgid "Mark this trade as gone through"
 msgstr ""
 
 #: src/ui/drawing/properties/style.rs
@@ -10535,6 +10695,10 @@ msgstr ""
 
 #: src/model/pine/bundled/mod.rs
 msgid "Money Flow Index"
+msgstr ""
+
+#: src/ui/account/calendar.rs
+msgid "Month net"
 msgstr ""
 
 #: src/ui/fundamentals/labels.rs
@@ -10871,6 +11035,11 @@ msgstr ""
 msgid "Net profit {net}, {ret}"
 msgstr ""
 
+#: src/ui/account/review.rs
+#: src/ui/account/trades.rs
+msgid "Net result"
+msgstr ""
+
 #: src/ui/market_flow/flow.rs
 msgid "Net taker flow, all venues"
 msgstr ""
@@ -10946,6 +11115,10 @@ msgstr ""
 msgid "New Watchlist…"
 msgstr ""
 
+#: src/ui/window/tab_bar/mod.rs
+msgid "New chart"
+msgstr ""
+
 #: src/ui/chart/settings/templates/mod.rs
 msgid "New charts"
 msgstr ""
@@ -11015,6 +11188,10 @@ msgstr ""
 
 #: src/pine_studio/editor/diff_view.rs
 msgid "Next Change"
+msgstr ""
+
+#: src/ui/account/overlay.rs
+msgid "Next account"
 msgstr ""
 
 #: src/pine_studio/ai/review_view.rs
@@ -11147,8 +11324,13 @@ msgstr ""
 msgid "No access"
 msgstr ""
 
+#: src/ui/account/tab.rs
 #: src/ui/paper/header.rs
 msgid "No account"
+msgstr ""
+
+#: src/ui/account/tab.rs
+msgid "No account to show yet"
 msgstr ""
 
 #: src/model/alert/pine.rs
@@ -11411,6 +11593,10 @@ msgstr ""
 msgid "No paper account"
 msgstr ""
 
+#: src/ui/account/profile.rs
+msgid "No picture selected."
+msgstr ""
+
 #: src/ui/portfolio/sheets.rs
 msgid "No portfolios yet · Create one to start tracking."
 msgstr ""
@@ -11506,6 +11692,22 @@ msgstr ""
 
 #: src/ui/drawing/sync.rs
 msgid "No sync"
+msgstr ""
+
+#: src/ui/account/review.rs
+msgid "No trade screenshots yet"
+msgstr ""
+
+#: src/ui/account/journal.rs
+msgid "No trades match the filter."
+msgstr ""
+
+#: src/ui/account/overview.rs
+msgid "No trades yet"
+msgstr ""
+
+#: src/ui/account/calendar.rs
+msgid "No trades yet closed that day."
 msgstr ""
 
 #: src/ui/portfolio/empty.rs
@@ -11796,6 +11998,11 @@ msgid ""
 "as a proposal you review."
 msgstr ""
 
+#: src/ui/account/overview.rs
+#: src/ui/account/trades.rs
+msgid "Nothing has closed yet."
+msgstr ""
+
 #: src/ui/portfolio/empty.rs
 msgid "Nothing held yet."
 msgstr ""
@@ -11820,6 +12027,10 @@ msgstr ""
 
 #: src/ui/drawing/content/sheet.rs
 msgid "Nothing is contacted: the card shows what the link says."
+msgstr ""
+
+#: src/ui/account/overview.rs
+msgid "Nothing is open."
 msgstr ""
 
 #: src/ui/settings/sync.rs
@@ -11920,6 +12131,10 @@ msgstr ""
 
 #: src/ui/settings/pine_studio/theme_editor/mod.rs
 msgid "Nothing to reset"
+msgstr ""
+
+#: src/ui/account/journal.rs
+msgid "Nothing to review yet"
 msgstr ""
 
 #: src/ui/indicator_picker/sections.rs
@@ -12196,6 +12411,10 @@ msgid ""
 "provider for are skipped."
 msgstr ""
 
+#: src/ui/account/review.rs
+msgid "One thing to change."
+msgstr ""
+
 #: src/model/labels.rs
 msgid "One-hour candles"
 msgstr ""
@@ -12283,6 +12502,7 @@ msgid "Opacity percent"
 msgstr ""
 
 #: src/pine_studio/library/picker.rs
+#: src/ui/account/overlay.rs
 #: src/ui/drawing/layer/menu.rs
 #: src/ui/tradingview/done.rs
 msgid "Open"
@@ -12410,6 +12630,10 @@ msgstr ""
 msgid "Open the API section of your account and copy your API token."
 msgstr ""
 
+#: src/ui/account/overlay.rs
+msgid "Open the Account tab"
+msgstr ""
+
 #: src/ui/settings/api_keys.rs
 msgid "Open the Alpaca dashboard"
 msgstr ""
@@ -12425,6 +12649,10 @@ msgstr ""
 
 #: src/ui/settings/api_keys.rs
 msgid "Open the Oanda API documentation"
+msgstr ""
+
+#: src/ui/account/tab.rs
+msgid "Open the account overlay"
 msgstr ""
 
 #: src/ui/settings/about.rs
@@ -12650,6 +12878,7 @@ msgstr ""
 msgid "Overnight {price} ({percent})"
 msgstr ""
 
+#: src/ui/account/tab.rs
 #: src/ui/fundamentals/financials/mod.rs
 #: src/ui/portfolio/tab/mod.rs
 msgid "Overview"
@@ -12727,6 +12956,10 @@ msgstr ""
 msgid "PAPER {role} protection activated"
 msgstr ""
 
+#: src/ui/account/overlay.rs
+msgid "PNL"
+msgstr ""
+
 #: src/ui/mcp/activity.rs
 msgid "Page {page} of {pages}"
 msgstr ""
@@ -12743,8 +12976,17 @@ msgstr ""
 msgid "Panning one chart moves the others to the same point in time."
 msgstr ""
 
+#: src/ui/account/overlay.rs
+#: src/ui/account/overview.rs
+msgid "Paper"
+msgstr ""
+
 #: src/ui/workspace/tool_sidebar.rs
 msgid "Paper Trading"
+msgstr ""
+
+#: src/ui/account/overview.rs
+msgid "Paper account"
 msgstr ""
 
 #: src/model/paper/mod.rs
@@ -12773,6 +13015,10 @@ msgstr ""
 msgid "Paper trading is not available for this chart."
 msgstr ""
 
+#: src/host/account/mod.rs
+msgid "Paper trading is unavailable."
+msgstr ""
+
 #: src/ui/paper/panel/mod.rs
 #: src/ui/paper/panel_gallery.rs
 msgid "Paper trading settings"
@@ -12789,6 +13035,10 @@ msgstr ""
 #: src/model/editor_theme/roles.rs
 msgid ""
 "Parameters of the script's own functions, and name= labels in calls to them."
+msgstr ""
+
+#: src/ui/account/review.rs
+msgid "Part-closes"
 msgstr ""
 
 #: src/model/paper/format.rs
@@ -12848,6 +13098,10 @@ msgstr ""
 
 #: src/ui/settings/api_keys.rs
 msgid "Paste it here."
+msgstr ""
+
+#: src/ui/account/review.rs
+msgid "Paste screenshot (Ctrl+V)"
 msgstr ""
 
 #: src/ui/drawing/layer/menu.rs
@@ -13087,6 +13341,10 @@ msgstr ""
 msgid "Picture"
 msgstr ""
 
+#: src/ui/account/profile.rs
+msgid "Pictures"
+msgstr ""
+
 #: src/model/drawings/tool.rs
 msgid "Pin"
 msgstr ""
@@ -13105,6 +13363,7 @@ msgstr ""
 
 #: src/native_bridge.rs
 #: src/ui/settings/window.rs
+#: src/ui/window/tab_bar/mod.rs
 msgid "Pine Studio"
 msgstr ""
 
@@ -13304,6 +13563,7 @@ msgstr ""
 #: src/native_bridge.rs
 #: src/ui/chart/symbol_picker/dashboards.rs
 #: src/ui/portfolio/tab/mod.rs
+#: src/ui/window/tab_bar/mod.rs
 msgid "Portfolio"
 msgstr ""
 
@@ -13357,6 +13617,7 @@ msgstr ""
 msgid "Portion"
 msgstr ""
 
+#: src/ui/account/overlay.rs
 #: src/ui/drawing/properties/style.rs
 #: src/ui/drawing/properties/text.rs
 msgid "Position"
@@ -13477,6 +13738,7 @@ msgstr ""
 msgid "Pretax income"
 msgstr ""
 
+#: src/ui/account/profile.rs
 #: src/ui/chart/settings/appearance.rs
 #: src/ui/chart/settings/style_preview.rs
 #: src/ui/drawing/layer/menu.rs
@@ -13508,6 +13770,10 @@ msgstr ""
 
 #: src/pine_studio/editor/diff_view.rs
 msgid "Previous Change"
+msgstr ""
+
+#: src/ui/account/overlay.rs
+msgid "Previous account"
 msgstr ""
 
 #: src/pine_studio/ai/review_view.rs
@@ -13718,7 +13984,12 @@ msgid "Problems"
 msgstr ""
 
 #: src/pine_studio/drawer/mod.rs
+#: src/ui/account/tab.rs
 msgid "Profile"
+msgstr ""
+
+#: src/ui/account/profile.rs
+msgid "Profile accent colour"
 msgstr ""
 
 #: src/pine_studio/profiler/ui.rs
@@ -13729,12 +14000,24 @@ msgstr ""
 msgid "Profile failed"
 msgstr ""
 
+#: src/ui/account/profile.rs
+msgid "Profile handle"
+msgstr ""
+
+#: src/ui/account/profile.rs
+msgid "Profile name"
+msgstr ""
+
 #: src/pine_studio/profiler/ui.rs
 msgid "Profile out of date"
 msgstr ""
 
 #: src/pine_studio/profiler/ui.rs
 msgid "Profile ready"
+msgstr ""
+
+#: src/ui/account/profile.rs
+msgid "Profile saved."
 msgstr ""
 
 #: src/pine_studio/ai/profile.rs
@@ -13854,6 +14137,8 @@ msgid ""
 "decimals stay too."
 msgstr ""
 
+#: src/ui/account/review.rs
+#: src/ui/account/trades.rs
 #: src/ui/portfolio/asset_detail.rs
 #: src/ui/portfolio/holdings.rs
 #: src/ui/portfolio/import_preview.rs
@@ -13892,6 +14177,7 @@ msgid "Q{part} '{year}"
 msgstr ""
 
 #: src/model/pine/bundled/mod.rs
+#: src/ui/account/review.rs
 msgid "RSI"
 msgstr ""
 
@@ -13920,6 +14206,10 @@ msgstr ""
 
 #: src/ui/chart/card/crosshair.rs
 msgid "Range bar"
+msgstr ""
+
+#: src/ui/account/review.rs
+msgid "Range score"
 msgstr ""
 
 #: src/ui/drawing/properties/fib_pages.rs
@@ -14231,6 +14521,7 @@ msgid "Remote connections"
 msgstr ""
 
 #: src/model/chart/context/mod.rs
+#: src/ui/account/profile.rs
 #: src/ui/chart/card/overlay_card.rs
 #: src/ui/chart/legend/mod.rs
 #: src/ui/chart/settings/compare.rs
@@ -15049,6 +15340,11 @@ msgstr ""
 msgid "Review what will be added to your portfolio."
 msgstr ""
 
+#: src/ui/account/journal.rs
+#: src/ui/account/review.rs
+msgid "Reviewed"
+msgstr ""
+
 #: src/pine_studio/ai/panel.rs
 msgid "Revise"
 msgstr ""
@@ -15277,6 +15573,7 @@ msgstr ""
 #: src/native_bridge.rs
 #: src/pine_studio/library/unsaved.rs
 #: src/pine_studio/menu_bar/file.rs
+#: src/ui/account/review.rs
 #: src/ui/alert/pine_editor.rs
 #: src/ui/chart/settings/templates/mod.rs
 #: src/ui/drawing/properties/templates.rs
@@ -15674,6 +15971,10 @@ msgstr ""
 msgid "Search symbol ({shortcut})"
 msgstr ""
 
+#: src/ui/account/journal.rs
+msgid "Search symbol, tag or note"
+msgstr ""
+
 #: src/ui/chart/symbol_picker/search.rs
 msgid "Search symbol…"
 msgstr ""
@@ -15803,6 +16104,10 @@ msgstr ""
 
 #: src/ui/replay/bar.rs
 msgid "Select Bar on Chart"
+msgstr ""
+
+#: src/ui/account/calendar.rs
+msgid "Select a day to see what closed."
 msgstr ""
 
 #: src/ui/tradingview/choose/cards.rs
@@ -16185,6 +16490,7 @@ msgid "Sharing to {host}"
 msgstr ""
 
 #: src/pine_studio/drawer/trades.rs
+#: src/ui/account/review.rs
 #: src/ui/drawing/layer/forecast_shapes.rs
 #: src/ui/market_flow/mod.rs
 #: src/ui/pine/report.rs
@@ -16441,6 +16747,14 @@ msgstr ""
 msgid "Showing the newest {shown} of {total}"
 msgstr ""
 
+#: src/ui/account/profile.rs
+msgid "Shown in the tab strip and at the top of the overview."
+msgstr ""
+
+#: src/ui/account/profile.rs
+msgid "Shown in the tab strip, the overview and the overlay."
+msgstr ""
+
 #: src/ui/drawing/properties/forecast_pages.rs
 msgid "Shown once the bars say whether the price reached the target in time."
 msgstr ""
@@ -16475,6 +16789,7 @@ msgid "Shuffle"
 msgstr ""
 
 #: src/trading/confirm.rs
+#: src/ui/account/trades.rs
 #: src/ui/broker/panel.rs
 #: src/ui/market_flow/book/tape.rs
 #: src/ui/market_flow/mod.rs
@@ -17023,6 +17338,7 @@ msgstr ""
 msgid "Stop here"
 msgstr ""
 
+#: src/ui/account/review.rs
 #: src/ui/trade/order_sheet/form.rs
 msgid "Stop loss"
 msgstr ""
@@ -17236,6 +17552,7 @@ msgstr ""
 msgid "Switch its chart to the {session} session to re-arm it"
 msgstr ""
 
+#: src/ui/account/tab.rs
 #: src/ui/paper/header.rs
 msgid "Switch paper account"
 msgstr ""
@@ -17259,6 +17576,7 @@ msgstr ""
 #: src/model/chart/canvas/mod.rs
 #: src/model/chart/object_tree/mod.rs
 #: src/model/watchlist/mod.rs
+#: src/ui/account/trades.rs
 #: src/ui/chart/object_tree/mod.rs
 #: src/ui/chart/symbol_picker/results.rs
 #: src/ui/paper/tables.rs
@@ -17391,10 +17709,15 @@ msgstr ""
 msgid "Tabs"
 msgstr ""
 
+#: src/ui/account/review.rs
+msgid "Tags"
+msgstr ""
+
 #: src/ui/workspace/toolbar.rs
 msgid "Take a snapshot"
 msgstr ""
 
+#: src/ui/account/review.rs
 #: src/ui/trade/order_sheet/form.rs
 msgid "Take profit"
 msgstr ""
@@ -17743,6 +18066,10 @@ msgstr ""
 msgid "The TradingView app’s data wasn’t found on this computer."
 msgstr ""
 
+#: src/ui/account/profile.rs
+msgid "The accent must be a colour like #17C972."
+msgstr ""
+
 #: src/ui/trade/order_sheet/form.rs
 msgid "The account cannot afford the smallest order here."
 msgstr ""
@@ -17763,6 +18090,10 @@ msgstr ""
 msgid "The account orders go to"
 msgstr ""
 
+#: src/ui/account/tab.rs
+msgid "The account profiles are unreadable"
+msgstr ""
+
 #: src/ui/alert/pine_editor.rs
 msgid ""
 "The alert's message is posted as is. Frequency and re-arming work exactly as "
@@ -17776,6 +18107,10 @@ msgstr ""
 #: src/service/update/install/app_bundle.rs
 #: src/service/update/install/portable_binary.rs
 msgid "The app has no parent folder."
+msgstr ""
+
+#: src/ui/account/profile.rs
+msgid "The application data folder could not be found."
 msgstr ""
 
 #: src/ui/drawing/properties/style.rs
@@ -18362,12 +18697,21 @@ msgstr ""
 msgid "The paper account could not be read from this computer's database."
 msgstr ""
 
+#: src/ui/account/profile.rs
+msgid "The paper account's name when this is empty."
+msgstr ""
+
 #: src/host/settings/mod.rs
 msgid ""
 "The password could not be saved for later ({error}). It works until you quit "
 "DegenView."
 msgstr ""
 
+#: src/ui/account/profile.rs
+msgid "The picture behind the account's name and equity."
+msgstr ""
+
+#: src/ui/account/shot.rs
 #: src/workspace/drawing/content.rs
 msgid "The picture could not be read."
 msgstr ""
@@ -18378,6 +18722,10 @@ msgstr ""
 
 #: src/ui/drawing/properties/content.rs
 msgid "The picture is not available yet"
+msgstr ""
+
+#: src/ui/account/profile.rs
+msgid "The picture panel ended without an answer."
 msgstr ""
 
 #: src/ui/settings/network/mod.rs
@@ -18521,6 +18869,18 @@ msgstr ""
 
 #: src/ui/drawing/properties/levels.rs
 msgid "The scale of the move: it sets how the waves are written."
+msgstr ""
+
+#: src/ui/account/shot.rs
+msgid "The screenshot could not be written."
+msgstr ""
+
+#: src/ui/account/shot.rs
+msgid "The screenshot folder could not be made."
+msgstr ""
+
+#: src/ui/account/shot.rs
+msgid "The screenshots have no folder to live in."
 msgstr ""
 
 #: src/pine_studio/ai/mod.rs
@@ -18799,6 +19159,7 @@ msgstr ""
 msgid "There is no paper account yet."
 msgstr ""
 
+#: src/ui/account/shot.rs
 #: src/workspace/drawing/content.rs
 msgid "There is no picture on the clipboard."
 msgstr ""
@@ -19020,6 +19381,10 @@ msgstr ""
 
 #: src/model/alert/pine.rs
 msgid "This indicator is no longer applied to the chart."
+msgstr ""
+
+#: src/ui/account/profile.rs
+msgid "This is how the overlay opens."
 msgstr ""
 
 #: src/model/broker/chart.rs
@@ -19378,7 +19743,12 @@ msgstr ""
 
 #: src/model/alert/feed.rs
 #: src/model/mcp/activity.rs
+#: src/ui/account/calendar.rs
 msgid "Today"
+msgstr ""
+
+#: src/ui/account/overview.rs
+msgid "Today {today} · Win rate {rate} · Unrealized {open}"
 msgstr ""
 
 #: src/pine_studio/menu_bar/edit.rs
@@ -19481,6 +19851,10 @@ msgstr ""
 msgid "Total liabilities"
 msgstr ""
 
+#: src/ui/account/overview.rs
+msgid "Total result"
+msgstr ""
+
 #: src/ui/fundamentals/labels.rs
 msgid "Total revenue"
 msgstr ""
@@ -19505,6 +19879,22 @@ msgstr ""
 msgid "Tracking Since"
 msgstr ""
 
+#: src/ui/account/review.rs
+msgid "Trade"
+msgstr ""
+
+#: src/ui/account/tab.rs
+msgid "Trade calendar"
+msgstr ""
+
+#: src/ui/account/journal.rs
+msgid "Trade journal"
+msgstr ""
+
+#: src/ui/account/review.rs
+msgid "Trade review"
+msgstr ""
+
 #: src/ui/market_flow/book/ladder.rs
 msgid "Traded"
 msgstr ""
@@ -19514,6 +19904,7 @@ msgid "Traded volume under the candles."
 msgstr ""
 
 #: src/pine_studio/drawer/trades.rs
+#: src/ui/account/tab.rs
 #: src/ui/paper/tables.rs
 msgid "Trades"
 msgstr ""
@@ -19521,6 +19912,10 @@ msgstr ""
 #: src/pine_studio/drawer/trades.rs
 #: src/ui/pine/report.rs
 msgid "Trades ({count})"
+msgstr ""
+
+#: src/ui/account/journal.rs
+msgid "Trades you close appear here, with the notes and tags you add."
 msgstr ""
 
 #: src/ui/settings/brokers.rs
@@ -19861,6 +20256,7 @@ msgid "Undo ({shortcut})"
 msgstr ""
 
 #: src/model/broker/ticket.rs
+#: src/ui/account/review.rs
 #: src/ui/settings/window.rs
 msgid "Unknown"
 msgstr ""
@@ -20461,6 +20857,10 @@ msgstr ""
 msgid "Volume Candles"
 msgstr ""
 
+#: src/ui/account/review.rs
+msgid "Volume ratio"
+msgstr ""
+
 #: src/model/pine/bundled/mod.rs
 msgid "Volume weighted average price, restarted each day, with bands."
 msgstr ""
@@ -20774,12 +21174,28 @@ msgstr ""
 msgid "What could go wrong with this logic?"
 msgstr ""
 
+#: src/ui/account/review.rs
+msgid "What did you do right?"
+msgstr ""
+
+#: src/ui/account/review.rs
+msgid "What did you see?"
+msgstr ""
+
 #: src/ui/settings/network/mod.rs
 msgid "What goes through the proxy"
 msgstr ""
 
 #: src/ui/drawing/properties/forecast_pages.rs
 msgid "What is lost if the stop is reached."
+msgstr ""
+
+#: src/ui/account/review.rs
+msgid "What made it work?"
+msgstr ""
+
+#: src/ui/account/review.rs
+msgid "What must you do better next time?"
 msgstr ""
 
 #: src/pine_studio/ai/panel.rs
@@ -20796,12 +21212,28 @@ msgid ""
 "the estimate once it has run."
 msgstr ""
 
+#: src/ui/account/review.rs
+msgid "What went wrong?"
+msgstr ""
+
 #: src/ui/tradingview/mod.rs
 msgid "What will be added. Nothing of yours is replaced."
 msgstr ""
 
 #: src/ui/webhook/editor.rs
 msgid "What will be requested, with the secret hidden"
+msgstr ""
+
+#: src/ui/account/review.rs
+msgid "What will you keep doing?"
+msgstr ""
+
+#: src/ui/account/review.rs
+msgid "What worked?"
+msgstr ""
+
+#: src/ui/account/review.rs
+msgid "What would you change?"
 msgstr ""
 
 #: src/ui/setup/step_page.rs
@@ -20835,6 +21267,10 @@ msgstr ""
 msgid ""
 "Where Copy link, Open in new tab and Tweet image upload a snapshot. Turn one "
 "on to share; only one is used at a time."
+msgstr ""
+
+#: src/ui/account/review.rs
+msgid "Where did it go against you?"
 msgstr ""
 
 #: src/ui/chart/settings/style.rs
@@ -20933,6 +21369,7 @@ msgid "Win Rate"
 msgstr ""
 
 #: src/pine_studio/drawer/figures.rs
+#: src/ui/account/calendar.rs
 #: src/ui/pine/report.rs
 msgid "Win rate"
 msgstr ""
@@ -21715,6 +22152,10 @@ msgstr ""
 msgid "today"
 msgstr ""
 
+#: src/ui/account/review.rs
+msgid "trend, range, failed retest"
+msgstr ""
+
 #: src/model/editor_theme/roles.rs
 msgid "true, false and na"
 msgstr ""
@@ -22036,6 +22477,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/model/paper/export.rs
+#: src/ui/account/calendar.rs
 msgid "{count} closed trade"
 msgid_plural "{count} closed trades"
 msgstr[0] ""
@@ -22146,6 +22588,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
+#: src/ui/account/journal.rs
 #: src/ui/mcp/activity.rs
 #: src/ui/paper/tables.rs
 msgid "{count} entry"
@@ -22508,6 +22951,12 @@ msgid_plural "{count} portfolios · Drag to reorder, click a name to rename."
 msgstr[0] ""
 msgstr[1] ""
 
+#: src/ui/account/overview.rs
+msgid "{count} position open"
+msgid_plural "{count} positions open"
+msgstr[0] ""
+msgstr[1] ""
+
 #: src/ui/tradingview/words.rs
 msgid "{count} position whose price step is unknown"
 msgid_plural "{count} positions whose price step is unknown"
@@ -22649,6 +23098,12 @@ msgstr[1] ""
 #: src/ui/tradingview/choose/symbols.rs
 msgid "{count} to match"
 msgstr ""
+
+#: src/ui/account/journal.rs
+msgid "{count} trade"
+msgid_plural "{count} trades"
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/ui/paper/tables.rs
 msgid "{count} trade · Win rate {rate}% · Net {net}"
@@ -23400,6 +23855,10 @@ msgstr ""
 msgid "{provider} sent an answer DegenView could not read"
 msgstr ""
 
+#: src/ui/account/overview.rs
+msgid "{quantity} at {entry}"
+msgstr ""
+
 #: src/ui/portfolio/empty.rs
 msgid "{quantity} at {price}"
 msgstr ""
@@ -23865,6 +24324,10 @@ msgstr ""
 msgid "{venue}: in the last hour takers bought {bought} and sold {sold}"
 msgstr ""
 
+#: src/ui/settings/about.rs
+msgid "{version} · Fork build"
+msgstr ""
+
 #: src/ui/chart/settings/scripts/rows.rs
 msgid "{what}, off"
 msgstr ""
@@ -23919,6 +24382,10 @@ msgstr ""
 
 #: src/ui/portfolio/statistics/hero.rs
 msgid "· All time"
+msgstr ""
+
+#: src/ui/account/overlay.rs
+msgid "—"
 msgstr ""
 
 #: src/app/mcp.rs

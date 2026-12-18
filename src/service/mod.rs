@@ -23,6 +23,7 @@ pub mod system;
 pub mod taker_flow;
 pub mod tradingview;
 pub mod update;
+pub mod video;
 pub mod watchlist_quotes;
 pub mod webhook;
 pub(in crate::service) mod wiring;
